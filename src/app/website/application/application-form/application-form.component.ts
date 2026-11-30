@@ -24,46 +24,61 @@ import { MatTooltip } from '@angular/material/tooltip';
 import {
   containsLatin,
   suggestAlternatives,
+  TransliterationFieldType,
   transliterateMacedonian,
 } from '@src/app/shared/utils/transliteration/macedonian-transliteration';
 
-type NameField = 'firstName' | 'fathersName' | 'lastName';
-type CyrillicNameTarget = `${NameField}Cyrillic`;
+type CyrillicSourceField =
+  | 'firstName'
+  | 'fathersName'
+  | 'lastName'
+  | 'address'
+  | 'municipality'
+  | 'education'
+  | 'profession'
+  | 'employer'
+  | 'workPosition'
+  | 'employerCompanyName'
+  | 'nameDay';
+type CyrillicTargetField = `${CyrillicSourceField}Cyrillic`;
 
-export interface CyrillicNameField {
-  source: NameField;
-  target: CyrillicNameTarget;
-  fieldType: 'firstName' | 'lastName';
+export interface CyrillicField {
+  source: CyrillicSourceField;
+  target: CyrillicTargetField;
+  fieldType: TransliterationFieldType;
+  required: boolean;
   label: string;
 }
 
-export interface CyrillicNameState {
+export interface CyrillicFieldState {
   visible: boolean;
   manual: boolean;
   suggestions: string[];
 }
 
-// Each typed name gets an editable Cyrillic counterpart, which is what the
-// generated documents use. The typed names are submitted unchanged.
-export const CYRILLIC_NAME_FIELDS: readonly CyrillicNameField[] = [
-  {
-    source: 'firstName',
-    target: 'firstNameCyrillic',
-    fieldType: 'firstName',
-    label: 'APPLICATION_FORM_FIRST_NAME_CYRILLIC',
-  },
-  {
-    source: 'fathersName',
-    target: 'fathersNameCyrillic',
-    fieldType: 'firstName',
-    label: 'APPLICATION_FORM_FATHERS_NAME_CYRILLIC',
-  },
-  {
-    source: 'lastName',
-    target: 'lastNameCyrillic',
-    fieldType: 'lastName',
-    label: 'APPLICATION_FORM_LAST_NAME_CYRILLIC',
-  },
+const cyrillicField = (
+  source: CyrillicSourceField,
+  fieldType: TransliterationFieldType,
+  label: string,
+  required = false,
+): CyrillicField => ({ source, target: `${source}Cyrillic`, fieldType, required, label });
+
+// Every free-text field gets an editable Cyrillic counterpart, which is what
+// the generated documents use; the typed values are submitted unchanged.
+// Email, phone, EMBG and the ID card number are not converted.
+// Mirrors CYRILLIC_FIELDS in sdl-backend (application-form/cyrillic-fields.ts).
+export const CYRILLIC_FIELDS: readonly CyrillicField[] = [
+  cyrillicField('firstName', 'firstName', 'APPLICATION_FORM_FIRST_NAME', true),
+  cyrillicField('fathersName', 'firstName', 'APPLICATION_FORM_FATHERS_NAME'),
+  cyrillicField('lastName', 'lastName', 'APPLICATION_FORM_LAST_NAME', true),
+  cyrillicField('address', 'text', 'APPLICATION_FORM_ADDRESS', true),
+  cyrillicField('municipality', 'text', 'APPLICATION_FORM_MUNICIPALITY', true),
+  cyrillicField('education', 'text', 'APPLICATION_FORM_EDUCATION', true),
+  cyrillicField('profession', 'text', 'APPLICATION_FORM_PROFESSION', true),
+  cyrillicField('employer', 'text', 'APPLICATION_FORM_EMPLOYER_NAME'),
+  cyrillicField('workPosition', 'text', 'APPLICATION_FORM_POSITION'),
+  cyrillicField('employerCompanyName', 'text', 'APPLICATION_FORM_COMPANY_NAME', true),
+  cyrillicField('nameDay', 'text', 'APPLICATION_FORM_NAME_DAY'),
 ];
 
 @Component({
@@ -97,13 +112,13 @@ export class ApplicationFormComponent implements OnInit {
   public readonly hasSubmitted = signal(false);
   public readonly hasSubmitError = signal(false);
 
-  public readonly cyrillicFields = CYRILLIC_NAME_FIELDS;
+  public readonly cyrillicFields = CYRILLIC_FIELDS;
   public readonly showCyrillicPreview = signal(false);
-  public readonly cyrillicState = signal<Partial<Record<CyrillicNameTarget, CyrillicNameState>>>(
+  public readonly cyrillicState = signal<Partial<Record<CyrillicTargetField, CyrillicFieldState>>>(
     {},
   );
-  // Cyrillic fields the applicant edited; these no longer follow the typed name.
-  private readonly manualCyrillic = new Set<CyrillicNameTarget>();
+  // Cyrillic fields the applicant edited; these no longer follow the typed value.
+  private readonly manualCyrillic = new Set<CyrillicTargetField>();
 
   constructor(
     private fb: FormBuilder,
@@ -115,9 +130,6 @@ export class ApplicationFormComponent implements OnInit {
       firstName: ['', Validators.required],
       fathersName: [''],
       lastName: ['', Validators.required],
-      firstNameCyrillic: ['', Validators.required],
-      fathersNameCyrillic: [''],
-      lastNameCyrillic: ['', Validators.required],
       embg: ['', Validators.pattern('^[0-9]{13}$')],
       idCardNumber: ['', Validators.pattern('^[A-Za-z]\\d{7}$')],
       address: ['', Validators.required],
@@ -132,9 +144,15 @@ export class ApplicationFormComponent implements OnInit {
       nameDay: [''],
       handwrittenSignature: [null, Validators.required],
       consent: [false, Validators.requiredTrue],
+      ...Object.fromEntries(
+        CYRILLIC_FIELDS.map((field) => [
+          field.target,
+          ['', field.required ? Validators.required : []],
+        ]),
+      ),
     });
 
-    for (const field of CYRILLIC_NAME_FIELDS) {
+    for (const field of CYRILLIC_FIELDS) {
       this.applicationForm.controls[field.source].valueChanges
         .pipe(takeUntilDestroyed())
         .subscribe(() => this.syncCyrillic(field));
@@ -144,18 +162,18 @@ export class ApplicationFormComponent implements OnInit {
     }
   }
 
-  public useCyrillicSuggestion(field: CyrillicNameField, suggestion: string): void {
+  public useCyrillicSuggestion(field: CyrillicField, suggestion: string): void {
     const control = this.applicationForm.controls[field.target];
     control.setValue(suggestion);
     control.markAsDirty();
   }
 
-  public resetCyrillic(field: CyrillicNameField): void {
+  public resetCyrillic(field: CyrillicField): void {
     this.manualCyrillic.delete(field.target);
     this.syncCyrillic(field);
   }
 
-  private syncCyrillic(field: CyrillicNameField): void {
+  private syncCyrillic(field: CyrillicField): void {
     if (!this.manualCyrillic.has(field.target)) {
       this.applicationForm.controls[field.target].setValue(this.autoCyrillic(field), {
         emitEvent: false,
@@ -164,7 +182,7 @@ export class ApplicationFormComponent implements OnInit {
     this.refreshCyrillicState();
   }
 
-  private onCyrillicEdited(field: CyrillicNameField, value: string): void {
+  private onCyrillicEdited(field: CyrillicField, value: string): void {
     // Clearing the field or typing exactly the automatic result hands it back
     // to the automatic conversion.
     if (value.trim() && value.trim() !== this.autoCyrillic(field)) {
@@ -175,7 +193,7 @@ export class ApplicationFormComponent implements OnInit {
     this.refreshCyrillicState();
   }
 
-  private autoCyrillic(field: CyrillicNameField): string {
+  private autoCyrillic(field: CyrillicField): string {
     return transliterateMacedonian(this.applicationForm.controls[field.source].value, {
       fieldType: field.fieldType,
     }).trim();
@@ -183,9 +201,9 @@ export class ApplicationFormComponent implements OnInit {
 
   private refreshCyrillicState(): void {
     const value = this.applicationForm.getRawValue();
-    const state: Partial<Record<CyrillicNameTarget, CyrillicNameState>> = {};
+    const state: Partial<Record<CyrillicTargetField, CyrillicFieldState>> = {};
 
-    for (const field of CYRILLIC_NAME_FIELDS) {
+    for (const field of CYRILLIC_FIELDS) {
       const source: string = value[field.source] ?? '';
       const manual = this.manualCyrillic.has(field.target);
       state[field.target] = {
@@ -198,9 +216,9 @@ export class ApplicationFormComponent implements OnInit {
     }
 
     this.cyrillicState.set(state);
-    // Names typed in Cyrillic need no preview; their Cyrillic value is a copy.
+    // Values typed in Cyrillic need no preview; their Cyrillic value is a copy.
     this.showCyrillicPreview.set(
-      CYRILLIC_NAME_FIELDS.some(
+      CYRILLIC_FIELDS.some(
         (field) => containsLatin(value[field.source]) || this.manualCyrillic.has(field.target),
       ),
     );

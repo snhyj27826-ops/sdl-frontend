@@ -4,12 +4,12 @@ import { ActivatedRoute } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { HttpService } from '@src/app/services/http.service';
-import { ApplicationFormComponent, CYRILLIC_NAME_FIELDS } from './application-form.component';
+import { ApplicationFormComponent, CYRILLIC_FIELDS } from './application-form.component';
 
 describe('ApplicationFormComponent Cyrillic names', () => {
   let component: ApplicationFormComponent;
 
-  const lastName = CYRILLIC_NAME_FIELDS.find((field) => field.source === 'lastName')!;
+  const lastName = CYRILLIC_FIELDS.find((field) => field.source === 'lastName')!;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -63,6 +63,28 @@ describe('ApplicationFormComponent Cyrillic names', () => {
 
     expect(form().value.lastNameCyrillic).toBe('Антиќ');
     expect(component.cyrillicState().lastNameCyrillic?.manual).toBe(false);
+  });
+
+  it('converts the other free-text fields but not email or phone', () => {
+    form().patchValue({
+      address: 'Goce Delcev 12',
+      municipality: 'Cair',
+      profession: 'Vozac',
+      email: 'bojan@example.com',
+      phoneNumber: '070123456',
+    });
+
+    expect(form().value.addressCyrillic).toBe('Гоце Делчев 12');
+    expect(form().value.municipalityCyrillic).toBe('Чаир');
+    expect(form().value.professionCyrillic).toBe('Возач');
+    expect(form().value.email).toBe('bojan@example.com');
+    expect('emailCyrillic' in form().value).toBe(false);
+    expect('phoneNumberCyrillic' in form().value).toBe(false);
+  });
+
+  it('requires the Cyrillic value only where the typed value is required', () => {
+    expect(form().controls['addressCyrillic'].hasError('required')).toBe(true);
+    expect(form().controls['employerCyrillic'].hasError('required')).toBe(false);
   });
 
   it('needs no preview for names typed in Cyrillic', () => {

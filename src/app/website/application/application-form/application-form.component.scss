@@ -388,29 +388,55 @@
 
 .cyrillic-fields {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 0 16px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  align-items: start;
+  gap: 16px;
 }
 
+/* Same rhythm as .form-field-full: label, field, then the hint below it. */
 .cyrillic-field {
   display: flex;
   flex-direction: column;
+  gap: 4px;
   min-width: 0;
 }
 
+/* The form hides Material's subscript area, so the hint is plain flow content
+   under the field rather than overlapping it. */
 .cyrillic-hint {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  margin: -12px 0 12px;
+  margin: 2px 0 0;
   color: var(--color-text-muted);
 }
 
 .cyrillic-hint-icon {
+  flex-shrink: 0;
   font-size: 18px;
   width: 18px;
   height: 18px;
+}
+
+/* The global icon-button rule (styles.scss) makes buttons 38x20px, which
+   squashes this suffix button; give it a centred square instead. */
+.cyrillic-field .cyrillic-reset.mat-mdc-icon-button {
+  --mdc-icon-button-state-layer-size: 36px;
+  --mat-icon-button-state-layer-size: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin-right: 4px;
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
 }
 
 .cyrillic-suggestion {
