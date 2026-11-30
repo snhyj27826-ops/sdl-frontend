@@ -10,6 +10,9 @@ export interface PartyRulesDialogData {
   firstName?: string;
   fathersName?: string;
   lastName?: string;
+  firstNameCyrillic?: string;
+  fathersNameCyrillic?: string;
+  lastNameCyrillic?: string;
   handwrittenSignature?: { type: 'image' | 'drawn'; dataUrl: string } | null;
 }
 
@@ -36,6 +39,9 @@ export class PartyRulesDialogComponent implements OnInit, OnDestroy {
         firstName: this.data.firstName,
         fathersName: this.data.fathersName,
         lastName: this.data.lastName,
+        firstNameCyrillic: this.data.firstNameCyrillic,
+        fathersNameCyrillic: this.data.fathersNameCyrillic,
+        lastNameCyrillic: this.data.lastNameCyrillic,
         handwrittenSignature: this.data.handwrittenSignature ?? undefined,
       })
       .subscribe({

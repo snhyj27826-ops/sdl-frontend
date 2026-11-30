@@ -364,3 +364,67 @@
 .text-tertiary {
   color: var(--color-text-muted);
 }
+
+/* Cyrillic name preview */
+.cyrillic-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 8px;
+  border-left: 4px solid var(--color-secondary);
+  background-color: var(--color-surface);
+}
+
+.cyrillic-preview-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  p {
+    margin: 4px 0 0;
+  }
+}
+
+.cyrillic-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0 16px;
+}
+
+.cyrillic-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cyrillic-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: -12px 0 12px;
+  color: var(--color-text-muted);
+}
+
+.cyrillic-hint-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.cyrillic-suggestion {
+  padding: 2px 10px;
+  border: 1px solid var(--color-secondary);
+  border-radius: 999px;
+  background: var(--color-white);
+  color: var(--color-secondary);
+  font: inherit;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+  }
+}

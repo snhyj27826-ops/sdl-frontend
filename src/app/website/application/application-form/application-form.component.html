@@ -57,6 +57,59 @@
             </mat-form-field>
           </div>
 
+          <!-- Cyrillic spelling used on the documents; shown when a name is typed in Latin -->
+          @if (showCyrillicPreview()) {
+            <section class="cyrillic-preview" aria-labelledby="cyrillicPreviewTitle">
+              <div class="cyrillic-preview-header">
+                <mat-icon class="text-secondary">translate</mat-icon>
+                <div>
+                  <h3 id="cyrillicPreviewTitle" class="label-md">{{ 'APPLICATION_FORM_CYRILLIC_TITLE' | translate }}</h3>
+                  <p class="body-sm text-tertiary">{{ 'APPLICATION_FORM_CYRILLIC_DESCRIPTION' | translate }}</p>
+                </div>
+              </div>
+
+              <div class="cyrillic-fields">
+                @for (field of cyrillicFields; track field.target) {
+                  @let state = cyrillicState()[field.target];
+                  @if (state?.visible) {
+                    <div class="cyrillic-field">
+                      <label class="label-md" [for]="field.target">{{ field.label | translate }}</label>
+                      <mat-form-field appearance="outline">
+                        <input matInput [id]="field.target" [formControlName]="field.target" lang="mk" autocomplete="off" />
+                        @if (state?.manual) {
+                          <button
+                            mat-icon-button
+                            matSuffix
+                            type="button"
+                            [matTooltip]="'APPLICATION_FORM_CYRILLIC_RESET' | translate"
+                            [attr.aria-label]="'APPLICATION_FORM_CYRILLIC_RESET' | translate"
+                            (click)="resetCyrillic(field)"
+                          >
+                            <mat-icon>restart_alt</mat-icon>
+                          </button>
+                        }
+                      </mat-form-field>
+
+                      @if (state?.manual) {
+                        <p class="cyrillic-hint body-sm text-tertiary">{{ 'APPLICATION_FORM_CYRILLIC_MANUAL' | translate }}</p>
+                      } @else if (state?.suggestions?.length) {
+                        <p class="cyrillic-hint body-sm" role="status">
+                          <mat-icon class="cyrillic-hint-icon" aria-hidden="true">help_outline</mat-icon>
+                          <span>{{ 'APPLICATION_FORM_CYRILLIC_VERIFY' | translate }}</span>
+                          @for (suggestion of state?.suggestions; track suggestion) {
+                            <button type="button" class="cyrillic-suggestion" (click)="useCyrillicSuggestion(field, suggestion)">
+                              {{ suggestion }}
+                            </button>
+                          }
+                        </p>
+                      }
+                    </div>
+                  }
+                }
+              </div>
+            </section>
+          }
+
           <div class="form-row">
             <div class="form-field-half">
               <label class="label-md" for="embg">{{ 'APPLICATION_FORM_EMBG' | translate }}</label>
