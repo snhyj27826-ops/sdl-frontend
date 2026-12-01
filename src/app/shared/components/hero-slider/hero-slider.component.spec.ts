@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { register } from 'swiper/element/bundle';
 
@@ -13,7 +14,7 @@ describe('HeroSliderComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [HeroSliderComponent],
-      providers: [provideTranslateService()],
+      providers: [provideTranslateService(), provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(HeroSliderComponent);

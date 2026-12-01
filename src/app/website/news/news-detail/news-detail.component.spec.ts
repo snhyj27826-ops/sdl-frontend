@@ -100,7 +100,7 @@ describe('NewsDetailComponent', () => {
       jasmine.objectContaining({ url: '/uploads/gallery-large.jpg' }),
     );
     expect(newsServiceSpy.getMediaUrl).toHaveBeenCalledWith(
-      jasmine.objectContaining({ url: '/uploads/gallery-medium.jpg' }),
+      jasmine.objectContaining({ url: '/uploads/gallery-thumbnail.jpg' }),
     );
     expect(component.loading).toBe(false);
     expect(component.notFound).toBe(false);

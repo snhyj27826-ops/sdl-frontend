@@ -48,10 +48,7 @@ describe('HomeComponent', () => {
 
     await TestBed.configureTestingModule({
       imports: [HomeComponent, TranslateModule.forRoot()],
-      providers: [
-        provideRouter([]),
-        { provide: NewsService, useValue: newsServiceSpy },
-      ],
+      providers: [provideRouter([]), { provide: NewsService, useValue: newsServiceSpy }],
     })
       .overrideComponent(HomeComponent, {
         remove: { imports: [HeroSliderComponent] },
@@ -71,7 +68,8 @@ describe('HomeComponent', () => {
   it('should show featured news and link to the news page', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 
-    expect(newsServiceSpy.getArticles).toHaveBeenCalledWith(1, 3, 'all');
+    expect(newsServiceSpy.getArticles).toHaveBeenCalledWith(1, component.featuredNewsLimit, 'all');
+    expect(component.featuredNewsLimit).toBe(4);
     expect(compiled.textContent).toContain('Latest news');
     expect(compiled.querySelector('.more-news-button')?.getAttribute('href')).toBe('/news');
   });
