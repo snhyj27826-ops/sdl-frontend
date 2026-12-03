@@ -76,11 +76,19 @@ export class NewsService {
       content: item.content ?? attrs.content ?? '',
       category: item.category ?? attrs.category ?? 'general',
       publishedAt:
+        item.displayPublishedAt ??
+        attrs.displayPublishedAt ??
         item.publishedAt ??
         attrs.publishedAt ??
+        item.displayCreatedAt ??
+        attrs.displayCreatedAt ??
         item.createdAt ??
         attrs.createdAt ??
         new Date().toISOString(),
+      createdAt:
+        item.displayCreatedAt ?? attrs.displayCreatedAt ?? item.createdAt ?? attrs.createdAt,
+      updatedAt:
+        item.displayUpdatedAt ?? attrs.displayUpdatedAt ?? item.updatedAt ?? attrs.updatedAt,
       author: item.author ?? attrs.author ?? 'SDL Team',
       isFeatured: item.isFeatured ?? attrs.isFeatured ?? false,
       coverImage,
@@ -102,7 +110,8 @@ export class NewsService {
 
     let params = new HttpParams()
       .set('populate', '*')
-      .set('sort[0]', 'publishedAt:desc')
+      .set('sort[0]', 'displayPublishedAt:desc')
+      .set('sort[1]', 'publishedAt:desc')
       .set('pagination[page]', page.toString())
       .set('pagination[pageSize]', pageSize.toString())
       .set('locale', locale);

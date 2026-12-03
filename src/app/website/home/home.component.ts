@@ -7,6 +7,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { HeroSliderComponent } from '@src/app/shared/components/hero-slider/hero-slider.component';
 import { NewsArticle } from '@src/app/website/news/news.models';
 import { NewsService } from '@src/app/website/news/news.service';
+import { TruncatePipe } from '@src/app/shared/pipes/truncate.pipe';
 import { createWebsiteVideos } from '@src/app/website/videos/video-list';
 
 @Component({
@@ -15,7 +16,7 @@ import { createWebsiteVideos } from '@src/app/website/videos/video-list';
   styleUrls: ['./home.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
-  imports: [HeroSliderComponent, RouterLink, TranslateModule, DatePipe],
+  imports: [HeroSliderComponent, RouterLink, TranslateModule, DatePipe, TruncatePipe],
 })
 export class HomeComponent implements OnInit {
   private readonly newsService = inject(NewsService);

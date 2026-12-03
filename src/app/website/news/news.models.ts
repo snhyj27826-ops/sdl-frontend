@@ -44,6 +44,10 @@ export interface NewsArticle {
   publishedAt: string;
   createdAt?: string;
   updatedAt?: string;
+  /** CMS overrides for the system timestamps (merged into the fields above by NewsService). */
+  displayPublishedAt?: string | null;
+  displayCreatedAt?: string | null;
+  displayUpdatedAt?: string | null;
   author?: string;
   isFeatured?: boolean;
   coverImage?: StrapiMedia | { data?: StrapiMedia };
@@ -58,6 +62,9 @@ export interface NewsArticle {
     publishedAt: string;
     createdAt?: string;
     updatedAt?: string;
+    displayPublishedAt?: string | null;
+    displayCreatedAt?: string | null;
+    displayUpdatedAt?: string | null;
     author?: string;
     isFeatured?: boolean;
     coverImage?: { data?: StrapiMedia } | StrapiMedia;

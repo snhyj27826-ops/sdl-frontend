@@ -88,6 +88,35 @@ describe('NewsService', () => {
       req.flush(mockStrapiResponse);
     });
 
+    it('should prefer CMS display dates over system timestamps and sort by them', () => {
+      service.getArticles(1, 6).subscribe((res) => {
+        const article = res.data[0];
+        expect(article.publishedAt).toBe('2020-01-15T09:00:00.000Z');
+        expect(article.createdAt).toBe('2020-01-10T09:00:00.000Z');
+        expect(article.updatedAt).toBe('2025-05-11T09:00:00.000Z');
+      });
+
+      const req = httpMock.expectOne((request) => request.url.includes('/api/articles'));
+      expect(req.request.params.get('sort[0]')).toBe('displayPublishedAt:desc');
+      expect(req.request.params.get('sort[1]')).toBe('publishedAt:desc');
+      req.flush({
+        data: [
+          {
+            id: 3,
+            title: 'Backdated',
+            slug: 'backdated',
+            content: 'Body',
+            publishedAt: '2025-05-10T14:30:00.000Z',
+            createdAt: '2025-05-09T14:30:00.000Z',
+            updatedAt: '2025-05-11T09:00:00.000Z',
+            displayPublishedAt: '2020-01-15T09:00:00.000Z',
+            displayCreatedAt: '2020-01-10T09:00:00.000Z',
+            displayUpdatedAt: null,
+          },
+        ],
+      });
+    });
+
     it('should handle Strapi v4 nested attributes', () => {
       const mockV4Response = {
         data: [

@@ -11,13 +11,14 @@ import { Router, RouterLink } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TabOption, TabsComponent } from '@src/app/shared/components/tabs/tabs.component';
+import { TruncatePipe } from '@src/app/shared/pipes/truncate.pipe';
 import { NewsService } from './news.service';
 import { NewsArticle, NewsCategoryType } from './news.models';
 
 @Component({
   selector: 'app-news',
   standalone: true,
-  imports: [CommonModule, TranslateModule, RouterLink, DatePipe, TabsComponent],
+  imports: [CommonModule, TranslateModule, RouterLink, DatePipe, TabsComponent, TruncatePipe],
   templateUrl: './news.component.html',
   styleUrls: ['./news.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
