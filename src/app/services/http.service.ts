@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
@@ -11,6 +11,7 @@ import {
   OrganizationRequest,
 } from '@src/app/website/about/organization/organization.models';
 import { PublicDocument } from '@src/app/website/documents/documents.models';
+import { VideoPage, VideoQuery } from '@src/app/website/videos/videos.models';
 
 export interface ContactMessageRequest {
   name: string;
@@ -52,11 +53,21 @@ export class HttpService {
     return this.http.post<HistoryResponse>(`${env.backendUrl}/${env.backendPrefix}/history`, body);
   }
 
+  // Newest first.
+  public getVideos(query: VideoQuery = {}): Observable<VideoPage> {
+    let params = new HttpParams();
+    for (const [key, value] of Object.entries(query)) {
+      if (value !== undefined) {
+        params = params.set(key, String(value));
+      }
+    }
+    return this.http.get<VideoPage>(`${env.backendUrl}/${env.backendPrefix}/videos`, { params });
+  }
+
   public getDocuments(locale: string = 'en'): Observable<PublicDocument[]> {
-    return this.http.post<PublicDocument[]>(
-      `${env.backendUrl}/${env.backendPrefix}/documents`,
-      { locale },
-    );
+    return this.http.post<PublicDocument[]>(`${env.backendUrl}/${env.backendPrefix}/documents`, {
+      locale,
+    });
   }
 
   public getOrganization(
@@ -89,7 +100,6 @@ export class HttpService {
   }
 
   private postOrganizationMember(body: OrganizationMemberRequest): Observable<OrganizationMember> {
-
     return this.http.post<OrganizationMember>(
       `${env.backendUrl}/${env.backendPrefix}/organization/member`,
       body,

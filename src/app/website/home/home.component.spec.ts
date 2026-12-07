@@ -6,6 +6,7 @@ import { of } from 'rxjs';
 import { NewsArticle, StrapiListResponse } from '@src/app/website/news/news.models';
 import { NewsService } from '@src/app/website/news/news.service';
 import { HeroSliderComponent } from '@src/app/shared/components/hero-slider/hero-slider.component';
+import { HttpService } from '@src/app/services/http.service';
 import { HomeComponent } from './home.component';
 
 @Component({
@@ -48,7 +49,14 @@ describe('HomeComponent', () => {
 
     await TestBed.configureTestingModule({
       imports: [HomeComponent, TranslateModule.forRoot()],
-      providers: [provideRouter([]), { provide: NewsService, useValue: newsServiceSpy }],
+      providers: [
+        provideRouter([]),
+        { provide: NewsService, useValue: newsServiceSpy },
+        {
+          provide: HttpService,
+          useValue: { getVideos: () => of({ data: [], total: 0, hasMore: false }) },
+        },
+      ],
     })
       .overrideComponent(HomeComponent, {
         remove: { imports: [HeroSliderComponent] },

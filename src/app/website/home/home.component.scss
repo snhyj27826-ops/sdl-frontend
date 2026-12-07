@@ -89,24 +89,10 @@
 .video-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 24px;
   max-width: 1280px;
   margin: 0 auto;
-}
-
-.video-card {
-  overflow: hidden;
-  border: 1px solid rgba(141, 112, 110, 0.1);
-  border-radius: 12px;
-  background: var(--color-white);
-  box-shadow: var(--shadow-card);
-
-  iframe {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border: 0;
-  }
 }
 
 .more-news-button,

@@ -4,18 +4,37 @@
     <p>{{ 'VIDEOS_DESCRIPTION' | translate }}</p>
   </header>
 
-  <div class="video-grid">
-    @for (video of videos; track video.id; let index = $index) {
-      <article class="video-card">
-        <iframe
-          [src]="video.embedUrl"
-          [title]="'VIDEO_IFRAME_TITLE' | translate: { number: index + 1 }"
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen
-        ></iframe>
-      </article>
+  <div class="filters">
+    <app-tabs
+      [tabs]="tabs"
+      [activeTab]="category()"
+      (activeTabChange)="selectCategory($event)"
+      [ariaLabel]="'VIDEOS_CATEGORIES_LABEL' | translate"
+    />
+  </div>
+
+  <div class="video-grid" [attr.aria-busy]="loading()">
+    @for (video of videos(); track video._id) {
+      <app-video-card [video]="video" />
     }
   </div>
+
+  @if (error()) {
+    <div class="state" role="alert">
+      <p>{{ 'VIDEOS_ERROR' | translate }}</p>
+      <button type="button" class="action-button" (click)="retry()">
+        {{ 'VIDEOS_RETRY' | translate }}
+      </button>
+    </div>
+  } @else if (loading()) {
+    <p class="state">{{ 'VIDEOS_LOADING' | translate }}</p>
+  } @else if (!videos().length) {
+    <p class="state">{{ 'VIDEOS_EMPTY' | translate }}</p>
+  } @else if (hasMore()) {
+    <div class="state">
+      <button type="button" class="action-button" (click)="loadMore()">
+        {{ 'VIDEOS_LOAD_MORE' | translate }}
+      </button>
+    </div>
+  }
 </main>

@@ -1,14 +1,22 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  inject,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { DomSanitizer } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { catchError, map, of } from 'rxjs';
 import { HeroSliderComponent } from '@src/app/shared/components/hero-slider/hero-slider.component';
 import { NewsArticle } from '@src/app/website/news/news.models';
 import { NewsService } from '@src/app/website/news/news.service';
 import { TruncatePipe } from '@src/app/shared/pipes/truncate.pipe';
-import { createWebsiteVideos } from '@src/app/website/videos/video-list';
+import { HttpService } from '@src/app/services/http.service';
+import { VideoCardComponent } from '@src/app/website/videos/video-card.component';
 
 @Component({
   selector: 'app-home',
@@ -16,14 +24,32 @@ import { createWebsiteVideos } from '@src/app/website/videos/video-list';
   styleUrls: ['./home.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
-  imports: [HeroSliderComponent, RouterLink, TranslateModule, DatePipe, TruncatePipe],
+  imports: [
+    HeroSliderComponent,
+    RouterLink,
+    TranslateModule,
+    DatePipe,
+    TruncatePipe,
+    VideoCardComponent,
+  ],
 })
 export class HomeComponent implements OnInit {
   private readonly newsService = inject(NewsService);
   private readonly translateService = inject(TranslateService);
   private readonly destroyRef = inject(DestroyRef);
 
-  featuredVideos = createWebsiteVideos(inject(DomSanitizer)).slice(0, 4);
+  readonly featuredVideosLimit = 4;
+  // The newest videos; the section stays hidden if there are none or the
+  // request fails.
+  readonly featuredVideos = toSignal(
+    inject(HttpService)
+      .getVideos({ limit: this.featuredVideosLimit })
+      .pipe(
+        map((page) => page.data),
+        catchError(() => of([])),
+      ),
+    { initialValue: [] },
+  );
   readonly featuredNewsLimit = 4;
   readonly featuredNews = signal<NewsArticle[]>([]);
 
@@ -36,9 +62,7 @@ export class HomeComponent implements OnInit {
   }
 
   getNewsCoverImage(article: NewsArticle): string {
-    return (
-      this.newsService.getMediaUrl(article.coverImage) || 'assets/images/news-placeholder.svg'
-    );
+    return this.newsService.getMediaUrl(article.coverImage) || 'assets/images/news-placeholder.svg';
   }
 
   private loadFeaturedNews(): void {

@@ -8,12 +8,26 @@ import { HomeComponent } from './home.component';
 import { NewsService } from '@src/app/website/news/news.service';
 import { HeroSliderComponent } from '@src/app/shared/components/hero-slider/hero-slider.component';
 import { NewsArticle } from '@src/app/website/news/news.models';
+import { HttpService } from '@src/app/services/http.service';
+import { PublicVideo, VideoPage } from '@src/app/website/videos/videos.models';
+
+const homeVideos = (count: number): PublicVideo[] =>
+  Array.from({ length: count }, (_, i) => ({
+    _id: `v${i}`,
+    title: `Video ${i}`,
+    url: `https://youtu.be/video${i}`,
+    source: 'youtube',
+    externalId: `videoid000${i}`,
+    category: 'interview',
+    createdAt: '2026-12-01T10:00:00.000Z',
+  }));
 
 @Component({ selector: 'app-hero-slider', standalone: true, template: '' })
 class MockHeroSlider {}
 
 describe('HomeComponent edge cases', () => {
   let news: jasmine.SpyObj<NewsService>;
+  let http: jasmine.SpyObj<HttpService>;
 
   const create = (
     articles = of({
@@ -25,7 +39,11 @@ describe('HomeComponent edge cases', () => {
     news.getArticles.and.returnValue(articles);
     TestBed.configureTestingModule({
       imports: [HomeComponent, TranslateModule.forRoot()],
-      providers: [provideRouter([]), { provide: NewsService, useValue: news }],
+      providers: [
+        provideRouter([]),
+        { provide: NewsService, useValue: news },
+        { provide: HttpService, useValue: http },
+      ],
     }).overrideComponent(HomeComponent, {
       remove: { imports: [HeroSliderComponent] },
       add: { imports: [MockHeroSlider] },
@@ -35,8 +53,24 @@ describe('HomeComponent edge cases', () => {
     return fixture.componentInstance;
   };
 
-  it('shows four videos', () => {
-    expect(create().featuredVideos.length).toBe(4);
+  beforeEach(() => {
+    http = jasmine.createSpyObj('HttpService', ['getVideos']);
+    http.getVideos.and.returnValue(of<VideoPage>({ data: homeVideos(4), total: 9, hasMore: true }));
+  });
+
+  it('asks for the newest four videos and shows them', () => {
+    const component = create();
+    expect(http.getVideos).toHaveBeenCalledWith({ limit: 4 });
+    expect(component.featuredVideos().length).toBe(4);
+  });
+
+  it('hides the videos section when there are none or loading fails', () => {
+    http.getVideos.and.returnValue(of<VideoPage>({ data: [], total: 0, hasMore: false }));
+    expect(create().featuredVideos()).toEqual([]);
+
+    TestBed.resetTestingModule();
+    http.getVideos.and.returnValue(throwError(() => new Error('offline')));
+    expect(create().featuredVideos()).toEqual([]);
   });
 
   it('clears featured news when loading fails', () => {

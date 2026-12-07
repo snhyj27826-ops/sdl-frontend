@@ -3,14 +3,11 @@ import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
-import { DomSanitizer } from '@angular/platform-browser';
 
 import { WebsiteLayoutComponent } from './website-layout.component';
 import { DashboardLayoutComponent } from '@src/app/dashboard/dashboard-layout.component';
 import { StatuteService } from '@src/app/services/statute.service';
 import { UtilsService } from '@src/app/services/utils.service';
-import { VideosComponent } from './videos/videos.component';
-import { createWebsiteVideos } from './videos/video-list';
 
 @Component({ standalone: true, template: 'page' })
 class DummyPage {}
@@ -55,29 +52,5 @@ describe('DashboardLayoutComponent', () => {
 
     await TestBed.inject(Router).navigateByUrl('/next');
     expect(fixture.componentInstance.headerMenuItems).not.toBe(first);
-  });
-});
-
-describe('videos', () => {
-  it('builds privacy-friendly YouTube embeds', () => {
-    const sanitizer = jasmine.createSpyObj<DomSanitizer>('DomSanitizer', [
-      'bypassSecurityTrustResourceUrl',
-    ]);
-    sanitizer.bypassSecurityTrustResourceUrl.and.callFake((url: string) => url);
-
-    const videos = createWebsiteVideos(sanitizer);
-
-    expect(videos.length).toBe(7);
-    expect(new Set(videos.map((v) => v.id)).size).toBe(7);
-    expect(videos[0].embedUrl as unknown as string).toBe(
-      `https://www.youtube-nocookie.com/embed/${videos[0].id}?`,
-    );
-  });
-
-  it('VideosComponent renders an iframe per video', () => {
-    TestBed.configureTestingModule({ imports: [VideosComponent, TranslateModule.forRoot()] });
-    const fixture = TestBed.createComponent(VideosComponent);
-    fixture.detectChanges();
-    expect(fixture.nativeElement.querySelectorAll('iframe').length).toBe(7);
   });
 });

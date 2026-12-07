@@ -23,23 +23,43 @@
 .video-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
   gap: 24px;
   max-width: 1280px;
   margin: 0 auto;
 }
 
-.video-card {
-  overflow: hidden;
-  border: 1px solid rgba(141, 112, 110, 0.1);
-  border-radius: 12px;
-  background: var(--color-white);
-  box-shadow: var(--shadow-card);
+.filters {
+  display: flex;
+  justify-content: center;
+  max-width: 1280px;
+  margin: 0 auto 32px;
+}
 
-  iframe {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border: 0;
+.state {
+  margin: 32px auto 0;
+  text-align: center;
+  color: var(--color-text-muted);
+
+  p {
+    margin: 0 0 16px;
+  }
+}
+
+.action-button {
+  padding: 14px 24px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--color-primary-container);
   }
 }
 

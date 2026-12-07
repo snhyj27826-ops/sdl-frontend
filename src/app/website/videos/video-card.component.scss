@@ -1,0 +1,48 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.video-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(141, 112, 110, 0.1);
+  border-radius: 12px;
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+}
+
+.player {
+  background: #000;
+
+  iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+  }
+}
+
+// TikTok videos are upright; keep them from towering over the row.
+.vertical .player iframe {
+  aspect-ratio: 9 / 16;
+  max-height: 560px;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+h3 {
+  margin: 0;
+  padding: 12px 16px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
