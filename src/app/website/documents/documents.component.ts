@@ -5,7 +5,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { catchError, map, of, startWith, switchMap, tap } from 'rxjs';
 import { env } from '@src/environment';
 import { HttpService } from '@src/app/services/http.service';
@@ -46,7 +46,7 @@ const CATEGORY_ICONS: Record<DocumentCategory, string> = {
     MatFormFieldModule,
     MatIconModule,
     MatSelectModule,
-    TranslateModule,
+    TranslatePipe,
     TabsComponent,
   ],
   templateUrl: './documents.component.html',
@@ -59,7 +59,7 @@ export class DocumentsComponent {
 
   private readonly lang$ = this.translate.onLangChange.pipe(
     map((e) => e.lang),
-    startWith(this.translate.currentLang || this.translate.defaultLang || 'en'),
+    startWith(this.translate.getCurrentLang() || this.translate.getFallbackLang() || 'en'),
   );
 
   readonly loading = signal(true);
@@ -108,9 +108,7 @@ export class DocumentsComponent {
     ...this.categories(),
   ]);
   readonly years = computed(() =>
-    [...new Set(this.documents().map((d) => this.yearOf(d)))].sort(
-      (a, b) => b - a,
-    ),
+    [...new Set(this.documents().map((d) => this.yearOf(d)))].sort((a, b) => b - a),
   );
 
   readonly category = signal<DocumentCategory | 'all'>('all');

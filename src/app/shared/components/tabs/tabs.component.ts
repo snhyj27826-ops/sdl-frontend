@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 export interface TabOption<T extends string = string> {
   key: T;
@@ -10,7 +10,7 @@ export interface TabOption<T extends string = string> {
 @Component({
   selector: 'app-tabs',
   standalone: true,
-  imports: [TranslateModule],
+  imports: [TranslatePipe],
   template: `
     <div
       class="tabs"

@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { ActivatedRoute, UrlSegment, convertToParamMap } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { BehaviorSubject, of, throwError } from 'rxjs';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 
@@ -30,8 +30,9 @@ describe('AuthComponent', () => {
     http.verifyAccount.and.returnValue(verifyResult);
 
     TestBed.configureTestingModule({
-      imports: [AuthComponent, TranslateModule.forRoot()],
+      imports: [AuthComponent],
       providers: [
+        provideTranslateService(),
         provideNoopAnimations(),
         { provide: ActivatedRoute, useValue: { url: url$, paramMap: params$ } },
         { provide: HttpService, useValue: http },

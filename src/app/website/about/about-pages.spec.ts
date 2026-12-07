@@ -1,7 +1,7 @@
 import { Type } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService, provideTranslateService } from '@ngx-translate/core';
 import { of, throwError } from 'rxjs';
 
 import { HttpService } from '@src/app/services/http.service';
@@ -28,7 +28,10 @@ const member = (id: string, overrides: Partial<OrganizationMember> = {}): Organi
 
 describe('static about pages', () => {
   const render = <T>(component: Type<T>) => {
-    TestBed.configureTestingModule({ imports: [component, TranslateModule.forRoot()] });
+    TestBed.configureTestingModule({
+      imports: [component],
+      providers: [provideTranslateService()],
+    });
     const fixture = TestBed.createComponent(component);
     fixture.detectChanges();
     return fixture.nativeElement as HTMLElement;
@@ -62,8 +65,8 @@ describe('MembersGridComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [MembersGridComponent, TranslateModule.forRoot()],
-      providers: [provideRouter([])],
+      imports: [MembersGridComponent],
+      providers: [provideTranslateService(), provideRouter([])],
     });
     fixture = TestBed.createComponent(MembersGridComponent);
     el = fixture.nativeElement;
@@ -125,8 +128,12 @@ for (const [name, component, category] of [
       http.getOrganization.and.returnValue(of([member('1'), member('2')]));
       spyOn(console, 'error');
       TestBed.configureTestingModule({
-        imports: [component, TranslateModule.forRoot()],
-        providers: [provideRouter([]), { provide: HttpService, useValue: http }],
+        imports: [component],
+        providers: [
+          provideTranslateService(),
+          provideRouter([]),
+          { provide: HttpService, useValue: http },
+        ],
       });
       fixture = TestBed.createComponent(component as Type<CentralCommitteeComponent>);
       fixture.detectChanges();
@@ -158,8 +165,9 @@ describe('MemberBiographyComponent', () => {
     http.getOrganizationMember.and.returnValue(of(member('p', { photo: '/p.jpg' })));
     http.getOrganizationMemberById.and.returnValue(of(member('x')));
     TestBed.configureTestingModule({
-      imports: [MemberBiographyComponent, TranslateModule.forRoot()],
+      imports: [MemberBiographyComponent],
       providers: [
+        provideTranslateService(),
         { provide: HttpService, useValue: http },
         {
           provide: ActivatedRoute,

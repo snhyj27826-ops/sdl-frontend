@@ -11,7 +11,7 @@ import {
   OnDestroy,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { UtilsService } from 'src/app/services/utils.service';
 import { MatIconButton } from '@angular/material/button';
 import { MatTooltip } from '@angular/material/tooltip';
@@ -32,7 +32,7 @@ export interface HeaderMenuItem {
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
   standalone: true,
-  imports: [CommonModule, TranslateModule, MatIconButton, MatTooltip, RouterLink, RouterLinkActive],
+  imports: [CommonModule, TranslatePipe, MatIconButton, MatTooltip, RouterLink, RouterLinkActive],
 })
 export class HeaderComponent implements OnChanges, AfterViewInit, OnDestroy {
   @Input() menuItems: HeaderMenuItem[] = [];
@@ -53,7 +53,7 @@ export class HeaderComponent implements OnChanges, AfterViewInit, OnDestroy {
     private utils: UtilsService,
     private elementRef: ElementRef<HTMLElement>,
   ) {
-    translate.setDefaultLang('mk');
+    translate.setFallbackLang('mk');
     const savedLang = localStorage.getItem('language');
     this.translate.use(
       savedLang === 'en' || savedLang === 'sr' || savedLang === 'mk' ? savedLang : 'mk',

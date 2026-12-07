@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { catchError, map, of } from 'rxjs';
 import { HeroSliderComponent } from '@src/app/shared/components/hero-slider/hero-slider.component';
@@ -27,7 +27,7 @@ import { VideoCardComponent } from '@src/app/website/videos/video-card.component
   imports: [
     HeroSliderComponent,
     RouterLink,
-    TranslateModule,
+    TranslatePipe,
     DatePipe,
     TruncatePipe,
     VideoCardComponent,

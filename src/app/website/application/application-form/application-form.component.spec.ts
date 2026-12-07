@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { ActivatedRoute } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { HttpService } from '@src/app/services/http.service';
 import { ApplicationFormComponent, CYRILLIC_FIELDS } from './application-form.component';
@@ -13,8 +13,9 @@ describe('ApplicationFormComponent Cyrillic names', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [ApplicationFormComponent, TranslateModule.forRoot()],
+      imports: [ApplicationFormComponent],
       providers: [
+        provideTranslateService(),
         provideNoopAnimations(),
         { provide: ActivatedRoute, useValue: { url: of([]) } },
         { provide: HttpService, useValue: {} },

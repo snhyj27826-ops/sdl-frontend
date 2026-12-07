@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HistoryComponent } from './history.component';
 import { HistoryService } from './history.service';
 import { of } from 'rxjs';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { provideRouter } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { HistoryDialogComponent } from './history-dialog/history-dialog.component';
@@ -20,8 +20,9 @@ describe('HistoryComponent', () => {
     const matDialogSpy = jasmine.createSpyObj('MatDialog', ['open']);
 
     await TestBed.configureTestingModule({
-      imports: [HistoryComponent, TranslateModule.forRoot()],
+      imports: [HistoryComponent],
       providers: [
+        provideTranslateService(),
         provideRouter([]),
         { provide: HistoryService, useValue: historySpy },
         { provide: MatDialog, useValue: matDialogSpy },

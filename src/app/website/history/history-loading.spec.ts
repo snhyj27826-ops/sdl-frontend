@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService, provideTranslateService } from '@ngx-translate/core';
 import { Subject, of, throwError } from 'rxjs';
 
 import { HistoryComponent } from './history.component';
@@ -55,8 +55,9 @@ describe('HistoryComponent loading', () => {
 
     history = jasmine.createSpyObj('HistoryService', ['getTimeline']);
     TestBed.configureTestingModule({
-      imports: [HistoryComponent, TranslateModule.forRoot()],
+      imports: [HistoryComponent],
       providers: [
+        provideTranslateService(),
         provideRouter([]),
         { provide: HistoryService, useValue: history },
         { provide: MatDialog, useValue: jasmine.createSpyObj('MatDialog', ['open']) },

@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { TimelineEntry } from '../history.models';
 
 @Component({
   selector: 'app-history-dialog',
   standalone: true,
-  imports: [MatDialogModule, MatButtonModule, TranslateModule],
+  imports: [MatDialogModule, MatButtonModule, TranslatePipe],
   templateUrl: './history-dialog.component.html',
   styleUrl: './history-dialog.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

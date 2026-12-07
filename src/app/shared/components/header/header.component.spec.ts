@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService, provideTranslateService } from '@ngx-translate/core';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 
 import { HeaderComponent, HeaderMenuItem } from './header.component';
@@ -38,8 +38,9 @@ describe('HeaderComponent', () => {
     utils = jasmine.createSpyObj('UtilsService', ['navigateTo']);
 
     TestBed.configureTestingModule({
-      imports: [HeaderComponent, TranslateModule.forRoot()],
+      imports: [HeaderComponent],
       providers: [
+        provideTranslateService(),
         provideRouter([]),
         provideNoopAnimations(),
         { provide: UtilsService, useValue: utils },
@@ -56,17 +57,17 @@ describe('HeaderComponent', () => {
 
   it('uses the saved language or falls back to Macedonian', () => {
     setup('sr');
-    expect(TestBed.inject(TranslateService).currentLang).toBe('sr');
+    expect(TestBed.inject(TranslateService).getCurrentLang()).toBe('sr');
     TestBed.resetTestingModule();
 
     setup('de');
-    expect(TestBed.inject(TranslateService).currentLang).toBe('mk');
+    expect(TestBed.inject(TranslateService).getCurrentLang()).toBe('mk');
   });
 
   it('switches and persists the language', () => {
     setup();
     component.switchLanguage('en');
-    expect(TestBed.inject(TranslateService).currentLang).toBe('en');
+    expect(TestBed.inject(TranslateService).getCurrentLang()).toBe('en');
     expect(localStorage.getItem('language')).toBe('en');
   });
 

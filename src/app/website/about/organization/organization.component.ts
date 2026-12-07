@@ -1,6 +1,6 @@
 import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
@@ -14,7 +14,7 @@ import { env } from '@src/environment';
  */
 @Component({
   selector: 'app-organization',
-  imports: [CommonModule, TranslateModule, RouterLink],
+  imports: [CommonModule, TranslatePipe, RouterLink],
   templateUrl: './organization.component.html',
   styleUrl: './organization.component.scss',
   standalone: true,

@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { env } from '@src/environment';
 import { OrganizationMember } from '../organization/organization.models';
 
@@ -8,7 +8,7 @@ import { OrganizationMember } from '../organization/organization.models';
   selector: 'app-members-grid',
   templateUrl: './members-grid.component.html',
   styleUrl: './members-grid.component.scss',
-  imports: [RouterLink, TranslateModule],
+  imports: [RouterLink, TranslatePipe],
   standalone: true,
 })
 export class MembersGridComponent {

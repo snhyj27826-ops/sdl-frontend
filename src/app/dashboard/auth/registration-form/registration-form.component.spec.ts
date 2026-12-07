@@ -1,15 +1,15 @@
 import { TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup } from '@angular/forms';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { RegistrationFormComponent } from './registration-form.component';
 
 describe('RegistrationFormComponent', () => {
   it('re-emits submit, password toggle and login navigation', () => {
     TestBed.configureTestingModule({
-      imports: [RegistrationFormComponent, TranslateModule.forRoot()],
-      providers: [provideNoopAnimations()],
+      imports: [RegistrationFormComponent],
+      providers: [provideTranslateService(), provideNoopAnimations()],
     });
     const fixture = TestBed.createComponent(RegistrationFormComponent);
     const component = fixture.componentInstance;

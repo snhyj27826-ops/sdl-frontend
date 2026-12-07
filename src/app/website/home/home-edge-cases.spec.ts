@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService, provideTranslateService } from '@ngx-translate/core';
 import { of, throwError } from 'rxjs';
 
 import { HomeComponent } from './home.component';
@@ -38,8 +38,9 @@ describe('HomeComponent edge cases', () => {
     news = jasmine.createSpyObj('NewsService', ['getArticles', 'getMediaUrl']);
     news.getArticles.and.returnValue(articles);
     TestBed.configureTestingModule({
-      imports: [HomeComponent, TranslateModule.forRoot()],
+      imports: [HomeComponent],
       providers: [
+        provideTranslateService(),
         provideRouter([]),
         { provide: NewsService, useValue: news },
         { provide: HttpService, useValue: http },

@@ -1,5 +1,5 @@
 import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { ActivatedRoute } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
@@ -10,7 +10,7 @@ import { MarkdownPipe } from '@src/app/shared/pipes/markdown.pipe';
 
 @Component({
   selector: 'app-member-biography',
-  imports: [TranslateModule, MarkdownPipe],
+  imports: [TranslatePipe, MarkdownPipe],
   templateUrl: './member-biography.component.html',
   styleUrl: './member-biography.component.scss',
   standalone: true,
@@ -52,18 +52,16 @@ export class MemberBiographyComponent implements OnInit {
       throw new Error('Member biography route requires a member ID or category.');
     }
 
-    request$
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: (member) => {
-          this.member.set(member);
-          this.loaded.set(true);
-        },
-        error: (error: unknown) => {
-          console.error('Failed to load organization member:', error);
-          this.member.set(null);
-          this.loaded.set(true);
-        },
-      });
+    request$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: (member) => {
+        this.member.set(member);
+        this.loaded.set(true);
+      },
+      error: (error: unknown) => {
+        console.error('Failed to load organization member:', error);
+        this.member.set(null);
+        this.loaded.set(true);
+      },
+    });
   }
 }

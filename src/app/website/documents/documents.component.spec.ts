@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService, provideTranslateService } from '@ngx-translate/core';
 import { Subject, of, throwError } from 'rxjs';
 
 import { DocumentsComponent } from './documents.component';
@@ -34,8 +34,12 @@ describe('DocumentsComponent', () => {
     http = jasmine.createSpyObj('HttpService', ['getDocuments']);
     http.getDocuments.and.returnValue(response);
     TestBed.configureTestingModule({
-      imports: [DocumentsComponent, TranslateModule.forRoot()],
-      providers: [provideNoopAnimations(), { provide: HttpService, useValue: http }],
+      imports: [DocumentsComponent],
+      providers: [
+        provideTranslateService(),
+        provideNoopAnimations(),
+        { provide: HttpService, useValue: http },
+      ],
     });
     fixture = TestBed.createComponent(DocumentsComponent);
     component = fixture.componentInstance;
@@ -184,8 +188,12 @@ describe('ProgramsComponent', () => {
       ]),
     );
     TestBed.configureTestingModule({
-      imports: [ProgramsComponent, TranslateModule.forRoot()],
-      providers: [provideNoopAnimations(), { provide: HttpService, useValue: http }],
+      imports: [ProgramsComponent],
+      providers: [
+        provideTranslateService(),
+        provideNoopAnimations(),
+        { provide: HttpService, useValue: http },
+      ],
     });
     fixture = TestBed.createComponent(ProgramsComponent);
     component = fixture.componentInstance;

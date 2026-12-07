@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { Subject, throwError } from 'rxjs';
 
 import { ContactComponent } from './contact.component';
@@ -22,8 +22,12 @@ describe('ContactComponent', () => {
   beforeEach(() => {
     http = jasmine.createSpyObj('HttpService', ['sendContactMessage']);
     TestBed.configureTestingModule({
-      imports: [ContactComponent, TranslateModule.forRoot()],
-      providers: [provideNoopAnimations(), { provide: HttpService, useValue: http }],
+      imports: [ContactComponent],
+      providers: [
+        provideTranslateService(),
+        provideNoopAnimations(),
+        { provide: HttpService, useValue: http },
+      ],
     });
     fixture = TestBed.createComponent(ContactComponent);
     component = fixture.componentInstance;

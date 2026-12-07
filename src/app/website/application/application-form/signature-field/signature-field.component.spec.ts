@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 
 import { Signature, SignatureFieldComponent } from './signature-field.component';
 
@@ -26,7 +26,7 @@ describe('SignatureFieldComponent', () => {
   let field: SignatureFieldComponent;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ imports: [Host, TranslateModule.forRoot()] });
+    TestBed.configureTestingModule({ imports: [Host], providers: [provideTranslateService()] });
     fixture = TestBed.createComponent(Host);
     host = fixture.componentInstance;
     fixture.detectChanges();

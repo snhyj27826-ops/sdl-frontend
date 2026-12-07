@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService, provideTranslateService } from '@ngx-translate/core';
 import { of, throwError } from 'rxjs';
 
 import { OrganizationComponent } from './organization.component';
@@ -24,8 +24,12 @@ describe('OrganizationComponent', () => {
     spyOn(console, 'error');
 
     await TestBed.configureTestingModule({
-      imports: [OrganizationComponent, TranslateModule.forRoot()],
-      providers: [provideRouter([]), { provide: HttpService, useValue: http }],
+      imports: [OrganizationComponent],
+      providers: [
+        provideTranslateService(),
+        provideRouter([]),
+        { provide: HttpService, useValue: http },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(OrganizationComponent);

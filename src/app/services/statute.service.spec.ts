@@ -10,7 +10,8 @@ import { env } from '@src/environment';
 describe('StatuteService', () => {
   let service: StatuteService;
   let http: jasmine.SpyObj<HttpService>;
-  let translate: { currentLang?: string; defaultLang?: string };
+  let currentLang: string | null;
+  let fallbackLang: string | null;
   let tab: { opener: unknown; location: { href: string }; close: jasmine.Spy };
 
   const doc = (overrides: Partial<PublicDocument>): PublicDocument => ({
@@ -25,7 +26,12 @@ describe('StatuteService', () => {
 
   beforeEach(() => {
     http = jasmine.createSpyObj('HttpService', ['getDocuments']);
-    translate = { currentLang: 'mk' };
+    currentLang = 'mk';
+    fallbackLang = null;
+    const translate = {
+      getCurrentLang: () => currentLang,
+      getFallbackLang: () => fallbackLang,
+    };
     tab = { opener: {}, location: { href: '' }, close: jasmine.createSpy('close') };
     spyOn(window, 'open').and.returnValue(tab as unknown as Window);
 
@@ -57,8 +63,8 @@ describe('StatuteService', () => {
   });
 
   it('falls back to the newest statute-category document and keeps absolute URLs', async () => {
-    translate.currentLang = undefined;
-    translate.defaultLang = 'sr';
+    currentLang = null;
+    fallbackLang = 'sr';
     http.getDocuments.and.returnValue(of([doc({ path: 'https://cdn.example.com/rules.pdf' })]));
 
     await service.openInNewTab();
@@ -68,7 +74,7 @@ describe('StatuteService', () => {
   });
 
   it('defaults to English and opens directly when the popup was blocked', async () => {
-    translate.currentLang = undefined;
+    currentLang = null;
     (window.open as jasmine.Spy).and.returnValue(null);
     http.getDocuments.and.returnValue(of([doc({ path: 'statut.pdf' })]));
 

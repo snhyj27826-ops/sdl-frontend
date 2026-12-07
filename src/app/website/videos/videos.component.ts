@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { catchError, map, of, Subject, switchMap } from 'rxjs';
 import { HttpService } from '@src/app/services/http.service';
 import { TabOption, TabsComponent } from '@src/app/shared/components/tabs/tabs.component';
@@ -19,7 +19,7 @@ type CategoryTab = VideoCategory | 'all';
 @Component({
   selector: 'app-videos',
   standalone: true,
-  imports: [TranslateModule, TabsComponent, VideoCardComponent],
+  imports: [TranslatePipe, TabsComponent, VideoCardComponent],
   templateUrl: './videos.component.html',
   styleUrl: './videos.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
