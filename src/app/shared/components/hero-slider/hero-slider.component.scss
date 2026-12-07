@@ -13,6 +13,18 @@ swiper-container {
   --swiper-navigation-color: #ffffff;
   --swiper-navigation-size: 44px;
   --swiper-navigation-sides-offset: 24px;
+  // Swiper's default bullets (blue, dark grey) barely show on the photos.
+  --swiper-pagination-color: #ffffff;
+  --swiper-pagination-bullet-inactive-color: #ffffff;
+  --swiper-pagination-bullet-inactive-opacity: 0.5;
+}
+
+// Phones swipe; the arrows would sit on top of the text.
+@media (max-width: 767.98px) {
+  swiper-container::part(button-prev),
+  swiper-container::part(button-next) {
+    display: none;
+  }
 }
 
 .slide {
@@ -33,18 +45,21 @@ swiper-container {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-left: 8rem;
+  // From 768px up, 9vw clears the arrows (24px offset + 44px) on both sides.
+  padding-inline: clamp(1.5rem, 9vw, 8rem);
   background: linear-gradient(to right, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.2), transparent);
 
   h1 {
-    font-size: 4rem;
+    font-size: clamp(2.25rem, 8vw, 4rem);
+    line-height: 1.1;
+    overflow-wrap: break-word;
     font-weight: 700;
     color: #ffffff;
   }
 
   p {
     margin-top: 1rem;
-    font-size: 1.25rem;
+    font-size: clamp(1rem, 0.75rem + 1vw, 1.25rem);
     max-width: 600px;
     color: #ffffff;
   }
