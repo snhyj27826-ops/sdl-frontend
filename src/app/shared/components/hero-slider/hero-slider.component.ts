@@ -1,6 +1,12 @@
-import { AfterViewInit, Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, ViewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  CUSTOM_ELEMENTS_SCHEMA,
+  ElementRef,
+  ViewChild,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 interface SwiperContainerElement extends HTMLElement {
   initialize(): void;
@@ -8,7 +14,7 @@ interface SwiperContainerElement extends HTMLElement {
 
 @Component({
   selector: 'app-hero-slider',
-  imports: [RouterLink, TranslateModule],
+  imports: [RouterLink, TranslatePipe],
   templateUrl: './hero-slider.component.html',
   styleUrl: './hero-slider.component.scss',
   standalone: true,

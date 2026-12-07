@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 
 type SupportedLanguage = 'en' | 'sr' | 'mk';
 
@@ -13,7 +13,7 @@ function isSupportedLanguage(language: string | null | undefined): language is S
   templateUrl: './under-construction.component.html',
   styleUrl: './under-construction.component.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [TranslateModule],
+  imports: [TranslatePipe],
 })
 export class UnderConstructionComponent implements OnInit {
   public currentLanguage: SupportedLanguage = 'mk';

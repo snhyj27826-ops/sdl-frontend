@@ -2,7 +2,7 @@
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { of, throwError } from 'rxjs';
 import { NewsDetailComponent } from './news-detail.component';
 import { NewsService } from '../news.service';
@@ -58,8 +58,9 @@ describe('NewsDetailComponent', () => {
     newsServiceSpy.getMediaUrl.and.returnValue('assets/images/news-placeholder.svg');
 
     await TestBed.configureTestingModule({
-      imports: [NewsDetailComponent, TranslateModule.forRoot()],
+      imports: [NewsDetailComponent],
       providers: [
+        provideTranslateService(),
         provideRouter([]),
         { provide: NewsService, useValue: newsServiceSpy },
         {

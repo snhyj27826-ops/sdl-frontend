@@ -4,12 +4,9 @@ import { FormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { TabsComponent } from '@src/app/shared/components/tabs/tabs.component';
-import {
-  DocumentTitle,
-  DocumentsComponent,
-} from '@src/app/website/documents/documents.component';
+import { DocumentTitle, DocumentsComponent } from '@src/app/website/documents/documents.component';
 import { DocumentCategory, PublicDocument } from '@src/app/website/documents/documents.models';
 
 // File names look like "programa-sdl-2026.pdf" (the year is the only varying part).
@@ -30,7 +27,7 @@ function programYear(d: PublicDocument): number | null {
     MatFormFieldModule,
     MatIconModule,
     MatSelectModule,
-    TranslateModule,
+    TranslatePipe,
     TabsComponent,
   ],
   templateUrl: '../documents/documents.component.html',

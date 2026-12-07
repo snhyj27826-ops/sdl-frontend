@@ -11,7 +11,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { RegistrationFormComponent } from './registration-form/registration-form.component';
 import { HeaderMenuItem } from 'src/app/shared/components/header/header.component';
 import { FooterComponent } from '@src/app/shared/components/footer/footer.component';
@@ -31,7 +31,7 @@ import { FooterComponent } from '@src/app/shared/components/footer/footer.compon
     MatButtonModule,
     MatIconModule,
     MatCheckboxModule,
-    TranslateModule,
+    TranslatePipe,
     RegistrationFormComponent,
   ],
 })

@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TabOption, TabsComponent } from '@src/app/shared/components/tabs/tabs.component';
 import { TruncatePipe } from '@src/app/shared/pipes/truncate.pipe';
@@ -18,7 +18,7 @@ import { NewsArticle, NewsCategoryType } from './news.models';
 @Component({
   selector: 'app-news',
   standalone: true,
-  imports: [CommonModule, TranslateModule, RouterLink, DatePipe, TabsComponent, TruncatePipe],
+  imports: [CommonModule, TranslatePipe, RouterLink, DatePipe, TabsComponent, TruncatePipe],
   templateUrl: './news.component.html',
   styleUrls: ['./news.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

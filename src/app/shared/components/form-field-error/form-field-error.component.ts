@@ -1,11 +1,11 @@
 import { Component, Input } from '@angular/core';
 import { AbstractControl } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-field-error',
   standalone: true,
-  imports: [TranslateModule],
+  imports: [TranslatePipe],
   template: `
     @if (control && control.errors) {
       @if (control.hasError('required')) {

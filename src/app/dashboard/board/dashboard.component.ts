@@ -1,5 +1,5 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-board',
@@ -7,6 +7,6 @@ import { TranslateModule } from '@ngx-translate/core';
   styleUrls: ['./dashboard.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
-  imports: [TranslateModule],
+  imports: [TranslatePipe],
 })
 export class DashboardComponent {}

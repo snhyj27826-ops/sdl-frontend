@@ -34,4 +34,13 @@ describe('HeroSliderComponent', () => {
     expect(swiper.swiper.initialized).toBeTrue();
     expect(swiper.querySelectorAll('swiper-slide').length).toBe(3);
   });
+
+  it('auto-scrolls between slides', () => {
+    const swiper = fixture.nativeElement.querySelector('swiper-container') as HTMLElement & {
+      swiper: { autoplay: { running: boolean }; params: { autoplay: { delay: number } } };
+    };
+
+    expect(swiper.swiper.autoplay.running).toBeTrue();
+    expect(swiper.swiper.params.autoplay.delay).toBe(5000);
+  });
 });

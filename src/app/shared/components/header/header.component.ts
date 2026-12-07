@@ -1,5 +1,7 @@
 import {
+  AfterViewInit,
   Component,
+  ElementRef,
   Input,
   Output,
   EventEmitter,
@@ -9,7 +11,7 @@ import {
   OnDestroy,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { UtilsService } from 'src/app/services/utils.service';
 import { MatIconButton } from '@angular/material/button';
 import { MatTooltip } from '@angular/material/tooltip';
@@ -30,9 +32,9 @@ export interface HeaderMenuItem {
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
   standalone: true,
-  imports: [CommonModule, TranslateModule, MatIconButton, MatTooltip, RouterLink, RouterLinkActive],
+  imports: [CommonModule, TranslatePipe, MatIconButton, MatTooltip, RouterLink, RouterLinkActive],
 })
-export class HeaderComponent implements OnChanges, OnDestroy {
+export class HeaderComponent implements OnChanges, AfterViewInit, OnDestroy {
   @Input() menuItems: HeaderMenuItem[] = [];
   @Input() logoText: string = 'СДЛ';
   @Input() primaryButtonLabel: string = 'SIGN_IN';
@@ -44,11 +46,14 @@ export class HeaderComponent implements OnChanges, OnDestroy {
   public openSubmenus: Set<string> = new Set();
   public isMobileMenuOpen = false;
 
+  private resizeObserver?: ResizeObserver;
+
   constructor(
     private translate: TranslateService,
     private utils: UtilsService,
+    private elementRef: ElementRef<HTMLElement>,
   ) {
-    translate.setDefaultLang('mk');
+    translate.setFallbackLang('mk');
     const savedLang = localStorage.getItem('language');
     this.translate.use(
       savedLang === 'en' || savedLang === 'sr' || savedLang === 'mk' ? savedLang : 'mk',
@@ -126,7 +131,26 @@ export class HeaderComponent implements OnChanges, OnDestroy {
     this.utils.navigateTo('dashboard/register');
   }
 
+  public ngAfterViewInit(): void {
+    // Expose the header's rendered height (flags bar + menubar) so pages can size
+    // full-viewport sections, e.g. the homepage hero carousel.
+    const host = this.elementRef.nativeElement;
+    const setHeight = () =>
+      document.documentElement.style.setProperty(
+        '--app-header-height',
+        `${host.getBoundingClientRect().height}px`,
+      );
+
+    setHeight();
+    if (typeof ResizeObserver !== 'undefined') {
+      this.resizeObserver = new ResizeObserver(setHeight);
+      this.resizeObserver.observe(host);
+    }
+  }
+
   public ngOnDestroy(): void {
     document.body.style.overflow = '';
+    this.resizeObserver?.disconnect();
+    document.documentElement.style.removeProperty('--app-header-height');
   }
 }

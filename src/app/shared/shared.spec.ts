@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroupDirective, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 
 import { GenericDialogComponent, GenericDialogData } from './components/dialog/dialog.component';
 import { FieldErrorComponent } from './components/form-field-error/form-field-error.component';
@@ -14,13 +14,14 @@ import { AtmosphericCardDirective } from './directives/atmospheric-card.directiv
 import { MarkdownPipe } from './pipes/markdown.pipe';
 import { OnSubmitErrorStateMatcher } from './onSubmitErrorStateMatcher';
 
-const translateImports = [TranslateModule.forRoot()];
+const translateProviders = [provideTranslateService()];
 
 describe('GenericDialogComponent', () => {
   const render = (data: GenericDialogData) => {
     TestBed.configureTestingModule({
-      imports: [GenericDialogComponent, ...translateImports],
+      imports: [GenericDialogComponent],
       providers: [
+        ...translateProviders,
         { provide: MAT_DIALOG_DATA, useValue: data },
         { provide: MatDialogRef, useValue: { close: jasmine.createSpy('close') } },
       ],
@@ -71,7 +72,7 @@ describe('FieldErrorComponent', () => {
   let fixture: ComponentFixture<FieldErrorHost>;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ imports: [FieldErrorHost, ...translateImports] });
+    TestBed.configureTestingModule({ imports: [FieldErrorHost], providers: translateProviders });
     const translate = TestBed.inject(TranslateService);
     translate.setTranslation('en', {
       ERRORS: { REQUIRED: 'required', EMAIL: 'bad email', MINLENGTH: 'min {{requiredLength}}' },
@@ -114,7 +115,7 @@ describe('FieldErrorComponent', () => {
 
 describe('FooterComponent', () => {
   it('renders', () => {
-    TestBed.configureTestingModule({ imports: [FooterComponent, ...translateImports] });
+    TestBed.configureTestingModule({ imports: [FooterComponent], providers: translateProviders });
     const fixture = TestBed.createComponent(FooterComponent);
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('footer, div')).not.toBeNull();
@@ -123,7 +124,7 @@ describe('FooterComponent', () => {
 
 describe('TabsComponent', () => {
   it('marks the active tab, shows counts and emits clicks', () => {
-    TestBed.configureTestingModule({ imports: [TabsComponent, ...translateImports] });
+    TestBed.configureTestingModule({ imports: [TabsComponent], providers: translateProviders });
     const fixture = TestBed.createComponent(TabsComponent);
     fixture.componentRef.setInput('tabs', [
       { key: 'all', label: 'All', count: 3 },
@@ -153,7 +154,7 @@ describe('TabsComponent', () => {
 
 describe('TextPageComponent', () => {
   it('renders only the provided sections', () => {
-    TestBed.configureTestingModule({ imports: [TextPageComponent, ...translateImports] });
+    TestBed.configureTestingModule({ imports: [TextPageComponent], providers: translateProviders });
     const fixture = TestBed.createComponent(TextPageComponent);
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
@@ -177,7 +178,10 @@ describe('UnderConstructionComponent', () => {
   afterEach(() => localStorage.removeItem('language'));
 
   const create = () => {
-    TestBed.configureTestingModule({ imports: [UnderConstructionComponent, ...translateImports] });
+    TestBed.configureTestingModule({
+      imports: [UnderConstructionComponent],
+      providers: translateProviders,
+    });
     const fixture = TestBed.createComponent(UnderConstructionComponent);
     fixture.detectChanges();
     return fixture.componentInstance;
@@ -194,7 +198,7 @@ describe('UnderConstructionComponent', () => {
     expect(component.currentLanguage).toBe('mk');
 
     component.setLanguage('sr');
-    expect(TestBed.inject(TranslateService).currentLang).toBe('sr');
+    expect(TestBed.inject(TranslateService).getCurrentLang()).toBe('sr');
     expect(localStorage.getItem('language')).toBe('sr');
   });
 });

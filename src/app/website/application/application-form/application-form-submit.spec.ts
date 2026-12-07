@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { ActivatedRoute, UrlSegment } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { Subject, of } from 'rxjs';
 
 import { ApplicationFormComponent } from './application-form.component';
@@ -40,8 +40,9 @@ describe('ApplicationFormComponent submission', () => {
     dialog.open.and.returnValue({ afterClosed: () => afterClosed } as never);
 
     TestBed.configureTestingModule({
-      imports: [ApplicationFormComponent, TranslateModule.forRoot()],
+      imports: [ApplicationFormComponent],
       providers: [
+        provideTranslateService(),
         provideNoopAnimations(),
         { provide: ActivatedRoute, useValue: { url: of([new UrlSegment('login', {})]) } },
         { provide: HttpService, useValue: http },

@@ -1,6 +1,6 @@
 import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
@@ -10,7 +10,7 @@ import { MembersGridComponent } from '../members-grid/members-grid.component';
 
 @Component({
   selector: 'app-central-committee',
-  imports: [CommonModule, TranslateModule, RouterLink, MembersGridComponent],
+  imports: [CommonModule, TranslatePipe, RouterLink, MembersGridComponent],
   templateUrl: './central-committee.component.html',
   styleUrl: './central-committee.component.scss',
   standalone: true,

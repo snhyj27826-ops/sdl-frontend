@@ -1,5 +1,5 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   HeaderComponent,
   HeaderMenuItem,
@@ -15,7 +15,7 @@ import { getWebsiteMenuItems } from '@src/app/website/menu-config';
   styleUrls: ['./not-found.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
-  imports: [TranslateModule, HeaderComponent, FooterComponent],
+  imports: [TranslatePipe, HeaderComponent, FooterComponent],
 })
 export class NotFoundComponent {
   public menuItems: HeaderMenuItem[] = [];

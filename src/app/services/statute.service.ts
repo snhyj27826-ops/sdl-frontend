@@ -19,7 +19,7 @@ export class StatuteService {
     if (tab) tab.opener = null;
 
     try {
-      const lang = this.translate.currentLang || this.translate.defaultLang || 'en';
+      const lang = this.translate.getCurrentLang() || this.translate.getFallbackLang() || 'en';
       const documents = await firstValueFrom(this.http.getDocuments(lang));
       const candidates = documents
         .filter((d) => d.category === 'statute')

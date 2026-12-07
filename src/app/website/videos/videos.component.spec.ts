@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { Observable, of, Subject, throwError } from 'rxjs';
 import { HttpService } from '@src/app/services/http.service';
 import { VideoCardComponent } from './video-card.component';
@@ -63,8 +63,8 @@ describe('VideosComponent', () => {
     http = jasmine.createSpyObj('HttpService', ['getVideos']);
     http.getVideos.and.returnValues(...responses);
     TestBed.configureTestingModule({
-      imports: [VideosComponent, TranslateModule.forRoot()],
-      providers: [{ provide: HttpService, useValue: http }],
+      imports: [VideosComponent],
+      providers: [provideTranslateService(), { provide: HttpService, useValue: http }],
     });
     const fixture = TestBed.createComponent(VideosComponent);
     fixture.detectChanges();

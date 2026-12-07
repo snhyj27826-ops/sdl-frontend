@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ActivatedRoute, Router, convertToParamMap, provideRouter } from '@angular/router';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService, provideTranslateService } from '@ngx-translate/core';
 import { of, throwError } from 'rxjs';
 
 import { NewsService } from './news.service';
@@ -28,8 +28,7 @@ describe('NewsService edge cases', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot()],
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideTranslateService(), provideHttpClient(), provideHttpClientTesting()],
     });
     service = TestBed.inject(NewsService);
     httpMock = TestBed.inject(HttpTestingController);
@@ -181,8 +180,12 @@ describe('NewsComponent edge cases', () => {
     news = jasmine.createSpyObj('NewsService', ['getArticles', 'getMediaUrl']);
     news.getArticles.and.returnValue(of(response as StrapiListResponse<NewsArticle>));
     TestBed.configureTestingModule({
-      imports: [NewsComponent, TranslateModule.forRoot()],
-      providers: [provideRouter([]), { provide: NewsService, useValue: news }],
+      imports: [NewsComponent],
+      providers: [
+        provideTranslateService(),
+        provideRouter([]),
+        { provide: NewsService, useValue: news },
+      ],
     });
     const fixture = TestBed.createComponent(NewsComponent);
     fixture.detectChanges();
@@ -267,8 +270,9 @@ describe('NewsDetailComponent edge cases', () => {
       return url ? `https://cms${url}` : '';
     });
     TestBed.configureTestingModule({
-      imports: [NewsDetailComponent, TranslateModule.forRoot()],
+      imports: [NewsDetailComponent],
       providers: [
+        provideTranslateService(),
         provideRouter([]),
         { provide: NewsService, useValue: news },
         {

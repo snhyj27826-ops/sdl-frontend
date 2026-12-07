@@ -9,7 +9,7 @@ import {
 import { CommonModule, DatePipe } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { DomSanitizer, SafeResourceUrl, Title } from '@angular/platform-browser';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   GalleryImage,
@@ -29,7 +29,7 @@ export interface ExternalResourceLink {
 @Component({
   selector: 'app-news-detail',
   standalone: true,
-  imports: [CommonModule, TranslateModule, RouterLink, DatePipe, ImageGalleryComponent],
+  imports: [CommonModule, TranslatePipe, RouterLink, DatePipe, ImageGalleryComponent],
   templateUrl: './news-detail.component.html',
   styleUrls: ['./news-detail.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

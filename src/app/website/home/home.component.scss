@@ -1,5 +1,6 @@
 .hero-slider {
-  height: calc(100vh - 120px);
+  height: calc(100vh - var(--app-header-height, 0px));
+  height: calc(100dvh - var(--app-header-height, 0px));
 }
 
 .news-section {

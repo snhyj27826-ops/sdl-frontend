@@ -1,7 +1,7 @@
 import { Component, Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 
 import { WebsiteLayoutComponent } from './website-layout.component';
@@ -14,8 +14,9 @@ class DummyPage {}
 
 const setup = <T>(component: Type<T>) => {
   TestBed.configureTestingModule({
-    imports: [component, TranslateModule.forRoot()],
+    imports: [component],
     providers: [
+      provideTranslateService(),
       provideNoopAnimations(),
       provideRouter([{ path: 'next', component: DummyPage }]),
       { provide: UtilsService, useValue: jasmine.createSpyObj('UtilsService', ['navigateTo']) },
