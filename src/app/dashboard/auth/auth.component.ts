@@ -1,8 +1,8 @@
 import { Component, ChangeDetectionStrategy, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { HttpService } from 'src/app/services/http.service';
-import { UtilsService } from 'src/app/services/utils.service';
+import { HttpService } from '@src/app/services/http.service';
+import { UtilsService } from '@src/app/services/utils.service';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -13,7 +13,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
 import { RegistrationFormComponent } from './registration-form/registration-form.component';
-import { HeaderMenuItem } from 'src/app/shared/components/header/header.component';
+import { HeaderMenuItem } from '@src/app/shared/components/header/header.component';
 import { FooterComponent } from '@src/app/shared/components/footer/footer.component';
 
 @Component({

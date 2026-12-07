@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
-import { env } from 'src/environment';
+import { env } from '@src/environment';
 import { HistoryRequest, HistoryResponse } from '@src/app/website/history/history.models';
 import {
   OrganizationCategory,
