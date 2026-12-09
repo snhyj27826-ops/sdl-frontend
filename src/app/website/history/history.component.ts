@@ -164,7 +164,7 @@ export class HistoryComponent implements OnInit {
         next: (response) => {
           const newEntries = (response.data || []).map((entry) => ({
             ...entry,
-            image: this.getImageUrl(entry.image || 'uploads/timeline/maricka-bitka.jpg'),
+            image: this.getImageUrl(entry.image),
           }));
           this.timelineEntries = [...this.timelineEntries, ...newEntries];
 

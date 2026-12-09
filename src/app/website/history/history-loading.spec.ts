@@ -126,8 +126,8 @@ describe('HistoryComponent loading', () => {
 
       nextPage.next({ data: [entry(2)], hasMore: false });
       expect(component.timelineEntries.map((e) => e.year)).toEqual([1, 2]);
-      // Entries without an image get the default timeline picture.
-      expect(component.timelineEntries[1].image).toContain('uploads/timeline/maricka-bitka.jpg');
+      // Entries without an image are shown without one, as on the first page.
+      expect(component.timelineEntries[1].image).toBeUndefined();
       expect(component.loadingMore).toBeFalse();
 
       latestObserver().fire();
