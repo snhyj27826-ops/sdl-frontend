@@ -1,95 +1,39 @@
-export interface StrapiImageFormat {
+// A picture of an article, saved by sdl-backend in two sizes: `url` (up to
+// 1920 px) and `thumb` (up to 800 px). Paths start with /uploads/news/.
+export interface NewsImage {
   url: string;
-  width?: number;
-  height?: number;
+  thumb: string;
+  width: number;
+  height: number;
 }
 
-export interface StrapiMedia {
-  id?: number;
-  documentId?: string;
-  url?: string;
-  width?: number;
-  height?: number;
-  alternativeText?: string;
-  caption?: string;
-  formats?: {
-    thumbnail?: StrapiImageFormat;
-    small?: StrapiImageFormat;
-    medium?: StrapiImageFormat;
-    large?: StrapiImageFormat;
-  };
-  attributes?: {
-    url: string;
-    width?: number;
-    height?: number;
-    alternativeText?: string;
-    caption?: string;
-    formats?: {
-      thumbnail?: StrapiImageFormat;
-      small?: StrapiImageFormat;
-      medium?: StrapiImageFormat;
-      large?: StrapiImageFormat;
-    };
-  };
-}
-
+// An article from sdl-backend (/api/news), in the requested language. List
+// entries leave out `content`, `gallery` and `externalLinks`.
 export interface NewsArticle {
-  id: number;
-  documentId?: string;
-  title: string;
+  id: string;
   slug: string;
-  excerpt?: string;
-  content: string;
-  category?: string;
+  title: string;
+  excerpt: string;
+  content?: string;
+  category: string;
+  author: string;
   publishedAt: string;
-  createdAt?: string;
   updatedAt?: string;
-  /** CMS overrides for the system timestamps (merged into the fields above by NewsService). */
-  displayPublishedAt?: string | null;
-  displayCreatedAt?: string | null;
-  displayUpdatedAt?: string | null;
-  author?: string;
-  isFeatured?: boolean;
-  coverImage?: StrapiMedia | { data?: StrapiMedia };
-  imageGallery?: StrapiMedia[] | { data?: StrapiMedia[] };
+  coverImage: NewsImage | null;
+  gallery?: NewsImage[];
   externalLinks?: string[];
-  attributes?: {
-    title: string;
-    slug: string;
-    excerpt?: string;
-    content: string;
-    category?: string;
-    publishedAt: string;
-    createdAt?: string;
-    updatedAt?: string;
-    displayPublishedAt?: string | null;
-    displayCreatedAt?: string | null;
-    displayUpdatedAt?: string | null;
-    author?: string;
-    isFeatured?: boolean;
-    coverImage?: { data?: StrapiMedia } | StrapiMedia;
-    imageGallery?: StrapiMedia[] | { data?: StrapiMedia[] };
-    externalLinks?: string[];
-  };
 }
 
-export interface StrapiMetaPagination {
+export interface NewsPagination {
   page: number;
   pageSize: number;
   pageCount: number;
   total: number;
 }
 
-export interface StrapiListResponse<T> {
-  data: T[];
-  meta?: {
-    pagination?: StrapiMetaPagination;
-  };
-}
-
-export interface StrapiSingleResponse<T> {
-  data: T;
-  meta?: unknown;
+export interface NewsPage {
+  data: NewsArticle[];
+  meta: { pagination: NewsPagination };
 }
 
 export type NewsCategoryType = 'all' | 'announcements' | 'press' | 'events' | 'general';

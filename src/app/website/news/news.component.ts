@@ -68,7 +68,6 @@ export class NewsComponent implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (response) => {
-          console.log('Fetched articles:', response.data);
           this.articles = response.data || [];
           const pagination = response.meta?.pagination;
           if (pagination) {
@@ -107,7 +106,7 @@ export class NewsComponent implements OnInit {
   }
 
   getCoverImageUrl(article: NewsArticle): string {
-    const url = this.newsService.getMediaUrl(article.coverImage);
+    const url = this.newsService.getMediaUrl(article.coverImage, true);
     return url || this.fallbackImage;
   }
 
@@ -119,7 +118,7 @@ export class NewsComponent implements OnInit {
   }
 
   navigateToArticle(article: NewsArticle): void {
-    const slug = article.slug || String(article.id);
+    const slug = article.slug || article.id;
     this.router.navigate(['/news', slug]);
   }
 

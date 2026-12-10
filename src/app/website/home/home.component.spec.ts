@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
-import { NewsArticle, StrapiListResponse } from '@src/app/website/news/news.models';
+import { NewsArticle, NewsPage } from '@src/app/website/news/news.models';
 import { NewsService } from '@src/app/website/news/news.service';
 import { HeroSliderComponent } from '@src/app/shared/components/hero-slider/hero-slider.component';
 import { HttpService } from '@src/app/services/http.service';
@@ -22,15 +22,18 @@ describe('HomeComponent', () => {
   let newsServiceSpy: jasmine.SpyObj<NewsService>;
 
   const featuredArticle: NewsArticle = {
-    id: 1,
+    id: '1',
     title: 'Latest news',
     slug: 'latest-news',
     excerpt: 'Latest news excerpt',
     content: 'Latest news content',
     publishedAt: '2025-05-10T14:30:00.000Z',
+    category: 'general',
+    author: 'СДЛ',
+    coverImage: null,
   };
 
-  const mockResponse: StrapiListResponse<NewsArticle> = {
+  const mockResponse: NewsPage = {
     data: [featuredArticle],
     meta: {
       pagination: {
