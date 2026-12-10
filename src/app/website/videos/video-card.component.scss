@@ -15,23 +15,7 @@
 }
 
 .player {
-  background: #000;
-
-  iframe {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border: 0;
-  }
-}
-
-// TikTok videos are upright; keep them from towering over the row.
-.vertical .player iframe {
-  aspect-ratio: 9 / 16;
-  max-height: 560px;
-  width: auto;
-  max-width: 100%;
-  margin: 0 auto;
+  background: #0b1f36;
 }
 
 h3 {

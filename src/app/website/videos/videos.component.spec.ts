@@ -35,17 +35,26 @@ describe('embedUrl', () => {
 });
 
 describe('VideoCardComponent', () => {
-  it('embeds the video with its title', () => {
-    TestBed.configureTestingModule({ imports: [VideoCardComponent] });
+  it('shows the title and loads the player only after a click', () => {
+    TestBed.configureTestingModule({
+      imports: [VideoCardComponent],
+      providers: [provideTranslateService()],
+    });
     const fixture = TestBed.createComponent(VideoCardComponent);
     fixture.componentRef.setInput('video', video('abc', { title: 'Интервју' }));
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
-    const iframe = el.querySelector('iframe')!;
-    expect(iframe.getAttribute('src')).toBe('https://www.youtube-nocookie.com/embed/abcxxxxxxxx');
-    expect(iframe.getAttribute('title')).toBe('Интервју');
+    expect(el.querySelector('iframe')).toBeNull();
     expect(el.querySelector('h3')?.textContent).toBe('Интервју');
     expect(el.querySelector('.vertical')).toBeNull();
+
+    el.querySelector<HTMLButtonElement>('app-video-embed button')!.click();
+    fixture.detectChanges();
+    const iframe = el.querySelector('iframe')!;
+    expect(iframe.getAttribute('src')).toBe(
+      'https://www.youtube-nocookie.com/embed/abcxxxxxxxx?autoplay=1',
+    );
+    expect(iframe.getAttribute('title')).toBe('Интервју');
 
     fixture.componentRef.setInput(
       'video',
@@ -53,6 +62,7 @@ describe('VideoCardComponent', () => {
     );
     fixture.detectChanges();
     expect(el.querySelector('.vertical')).not.toBeNull();
+    expect(el.querySelector('app-video-embed.vertical')).not.toBeNull();
   });
 });
 

@@ -422,7 +422,7 @@
   "PRIVACY_COOKIES_P1": "The website does not use cookies for tracking, advertising or statistics. In your browser we only store the language you chose, so you don’t have to choose it again.",
   "PRIVACY_COOKIES_P2": "Some parts of the page are loaded from other companies. They see your IP address when this happens and may set their own cookies, under their own privacy rules:",
   "PRIVACY_COOKIES_ITEM1": "Fonts and icons are loaded from Google Fonts (Google).",
-  "PRIVACY_COOKIES_ITEM2": "Videos are embedded from YouTube (Google), in its privacy-enhanced mode, and from TikTok.",
+  "PRIVACY_COOKIES_ITEM2": "Videos come from YouTube (Google), in its privacy-enhanced mode, and from TikTok. They load only when you click them; until then these companies receive nothing.",
   "PRIVACY_COOKIES_ITEM3": "Map links take you to Google Maps.",
   "PRIVACY_RIGHTS_TITLE": "Your rights",
   "PRIVACY_RIGHTS_P1": "You have the right:",
@@ -436,5 +436,7 @@
   "PRIVACY_SECURITY_TITLE": "Security",
   "PRIVACY_SECURITY_P1": "The connection to the website is encrypted (HTTPS). Access to the data is limited to authorised staff with two-step sign-in, and applications and documents containing personal data are not publicly accessible.",
   "PRIVACY_CHANGES_TITLE": "Changes to this policy",
-  "PRIVACY_CHANGES_P1": "If we change this policy, we will publish the new version on this page with a new “last updated” date."
+  "PRIVACY_CHANGES_P1": "If we change this policy, we will publish the new version on this page with a new “last updated” date.",
+  "VIDEO_PLAY": "Play video",
+  "VIDEO_LOADS_FROM": "Loads from {{platform}} only after you click"
 }

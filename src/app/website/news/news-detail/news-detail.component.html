@@ -118,13 +118,7 @@
               @if (res.isYoutube && res.embedUrl) {
                 <div class="video-embed-card">
                   <div class="video-embed-wrapper">
-                    <iframe
-                      [src]="res.embedUrl"
-                      [title]="res.displayTitle"
-                      frameborder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowfullscreen
-                    ></iframe>
+                    <app-video-embed [src]="res.embedUrl" [title]="res.displayTitle" />
                   </div>
                   <div class="video-embed-info">
                     <span class="video-badge">YouTube</span>

@@ -1,0 +1,111 @@
+:host {
+  display: block;
+  container-type: inline-size;
+  aspect-ratio: 16 / 9;
+  background: #0b1f36;
+}
+
+// TikTok videos are upright; keep them from towering over the row.
+:host(.vertical) {
+  aspect-ratio: 9 / 16;
+  max-height: 560px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+iframe,
+.poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.poster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  color: #fff;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--color-secondary, #0c4076) 0%, #0b1f36 100%);
+
+  &:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -6px;
+  }
+
+  &:hover .play,
+  &:focus-visible .play {
+    transform: scale(1.08);
+  }
+}
+
+.play {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--color-primary, #a41b27);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease;
+
+  svg {
+    width: 30px;
+    height: 30px;
+    margin-left: 3px;
+    fill: currentColor;
+  }
+}
+
+.label {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.note {
+  max-width: 280px;
+  font-size: 12px;
+  line-height: 1.4;
+  opacity: 0.75;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+// Small cards, such as the five-across row on the home page.
+@container (max-width: 300px) {
+  .poster {
+    gap: 6px;
+    padding: 10px;
+  }
+
+  .play {
+    width: 48px;
+    height: 48px;
+
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  .label {
+    font-size: 13px;
+  }
+
+  .note {
+    font-size: 11px;
+  }
+}

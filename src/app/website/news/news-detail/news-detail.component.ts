@@ -8,13 +8,14 @@ import {
 } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { DomSanitizer, SafeResourceUrl, Title } from '@angular/platform-browser';
+import { Title } from '@angular/platform-browser';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   GalleryImage,
   ImageGalleryComponent,
 } from '../../../shared/components/image-gallery/image-gallery.component';
+import { VideoEmbedComponent } from '../../../shared/components/video-embed/video-embed.component';
 import { NewsService } from '../news.service';
 import { NewsArticle, StrapiMedia } from '../news.models';
 
@@ -22,14 +23,21 @@ export interface ExternalResourceLink {
   url: string;
   isYoutube: boolean;
   youtubeId?: string;
-  embedUrl?: SafeResourceUrl;
+  embedUrl?: string;
   displayTitle: string;
 }
 
 @Component({
   selector: 'app-news-detail',
   standalone: true,
-  imports: [CommonModule, TranslatePipe, RouterLink, DatePipe, ImageGalleryComponent],
+  imports: [
+    CommonModule,
+    TranslatePipe,
+    RouterLink,
+    DatePipe,
+    ImageGalleryComponent,
+    VideoEmbedComponent,
+  ],
   templateUrl: './news-detail.component.html',
   styleUrls: ['./news-detail.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -40,7 +48,6 @@ export class NewsDetailComponent implements OnInit {
   private readonly title = inject(Title);
   private readonly newsService = inject(NewsService);
   private readonly translateService = inject(TranslateService);
-  private readonly sanitizer = inject(DomSanitizer);
   private readonly destroyRef = inject(DestroyRef);
   private readonly cdr = inject(ChangeDetectorRef);
 
@@ -144,11 +151,7 @@ export class NewsDetailComponent implements OnInit {
         url,
         isYoutube: !!ytId,
         youtubeId: ytId || undefined,
-        embedUrl: ytId
-          ? this.sanitizer.bypassSecurityTrustResourceUrl(
-              `https://www.youtube-nocookie.com/embed/${ytId}`,
-            )
-          : undefined,
+        embedUrl: ytId ? `https://www.youtube-nocookie.com/embed/${ytId}` : undefined,
         displayTitle: this.formatResourceTitle(url, ytId),
       };
     });
