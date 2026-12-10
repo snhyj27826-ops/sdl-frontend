@@ -160,6 +160,12 @@ const applicationRoutes: Routes = [
           import('@src/app/website/branches/branches.component').then((m) => m.BranchesComponent),
         title: 'PAGE_TITLE_BRANCHES',
       },
+      {
+        path: 'privacy',
+        loadComponent: () =>
+          import('@src/app/website/privacy/privacy.component').then((m) => m.PrivacyComponent),
+        title: 'PAGE_TITLE_PRIVACY',
+      },
     ],
   },
   {

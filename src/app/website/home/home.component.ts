@@ -38,7 +38,8 @@ export class HomeComponent implements OnInit {
   private readonly translateService = inject(TranslateService);
   private readonly destroyRef = inject(DestroyRef);
 
-  readonly featuredVideosLimit = 4;
+  // One full row on big screens.
+  readonly featuredVideosLimit = 5;
   // The newest videos; the section stays hidden if there are none or the
   // request fails.
   readonly featuredVideos = toSignal(

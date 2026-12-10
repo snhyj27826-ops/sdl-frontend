@@ -15,28 +15,12 @@
 }
 
 .player {
-  background: #000;
-
-  iframe {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border: 0;
-  }
+  background: #0b1f36;
 }
 
-// TikTok videos are upright; keep them from towering over the row.
-.vertical .player iframe {
-  aspect-ratio: 9 / 16;
-  max-height: 560px;
-  width: auto;
-  max-width: 100%;
-  margin: 0 auto;
-}
-
+// Spacing as margin: padding would show part of a fourth line below the "…".
 h3 {
-  margin: 0;
-  padding: 12px 16px 16px;
+  margin: 12px 16px 16px;
   font-size: 15px;
   font-weight: 600;
   line-height: 1.4;

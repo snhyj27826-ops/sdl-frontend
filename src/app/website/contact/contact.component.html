@@ -192,6 +192,9 @@
             <mat-checkbox formControlName="consent" color="primary">
               <span class="body-sm">{{ 'CONTACT_CONSENT' | translate }}</span>
             </mat-checkbox>
+            <a class="privacy-link body-sm" href="/privacy" target="_blank" rel="noopener">{{
+              'PRIVACY_READ' | translate
+            }}</a>
             <p
               *ngIf="contactForm.controls.consent.touched && contactForm.controls.consent.invalid"
               class="form-feedback error"

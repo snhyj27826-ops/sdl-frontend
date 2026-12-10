@@ -61,7 +61,7 @@ describe('HomeComponent edge cases', () => {
 
   it('asks for the newest four videos and shows them', () => {
     const component = create();
-    expect(http.getVideos).toHaveBeenCalledWith({ limit: 4 });
+    expect(http.getVideos).toHaveBeenCalledWith({ limit: 5 });
     expect(component.featuredVideos().length).toBe(4);
   });
 

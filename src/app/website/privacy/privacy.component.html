@@ -1,0 +1,42 @@
+<div class="privacy-page">
+  <section class="hero">
+    <h1>{{ 'PRIVACY_TITLE' | translate }}</h1>
+    <p class="updated">{{ 'PRIVACY_UPDATED' | translate }}</p>
+  </section>
+
+  <article class="content">
+    <p class="intro">{{ 'PRIVACY_INTRO' | translate }}</p>
+
+    <nav class="toc" [attr.aria-label]="'PRIVACY_CONTENTS' | translate">
+      <h2>{{ 'PRIVACY_CONTENTS' | translate }}</h2>
+      <ol>
+        @for (section of sections; track section.id) {
+          <li>
+            <a [href]="'/privacy#' + section.id" (click)="jump($event, section.id)">{{
+              section.title | translate
+            }}</a>
+          </li>
+        }
+      </ol>
+    </nav>
+
+    @for (section of sections; track section.id; let index = $index) {
+      <section [id]="section.id" tabindex="-1">
+        <h2>{{ index + 1 }}. {{ section.title | translate }}</h2>
+        @for (key of section.before ?? []; track key) {
+          <p>{{ key | translate }}</p>
+        }
+        @if (section.items?.length) {
+          <ul>
+            @for (key of section.items; track key) {
+              <li>{{ key | translate }}</li>
+            }
+          </ul>
+        }
+        @for (key of section.after ?? []; track key) {
+          <p>{{ key | translate }}</p>
+        }
+      </section>
+    }
+  </article>
+</div>

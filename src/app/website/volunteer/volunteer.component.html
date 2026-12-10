@@ -169,6 +169,9 @@
             <mat-checkbox formControlName="consent" color="primary">
               <span class="body-sm">{{ 'VOLUNTEER_CONSENT' | translate }}</span>
             </mat-checkbox>
+            <a class="privacy-link body-sm" href="/privacy" target="_blank" rel="noopener">{{
+              'PRIVACY_READ' | translate
+            }}</a>
             @if (form.controls.consent.touched && form.controls.consent.invalid) {
               <p class="form-feedback error" role="alert">
                 {{ 'CONTACT_VALIDATION_CONSENT_REQUIRED' | translate }}
