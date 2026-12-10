@@ -1,0 +1,7 @@
+# https://sdl.org.mk/robots.txt
+User-agent: *
+# Sign-in and member pages: nothing for search results.
+Disallow: /dashboard/
+# /api/ stays allowed: Google loads the page content from it when it renders pages.
+
+Sitemap: https://sdl.org.mk/sitemap.xml

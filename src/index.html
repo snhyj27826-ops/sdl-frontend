@@ -29,6 +29,70 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Лого на Српската демократска лига" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!--
+      Structured data for search engines: who the party is, its office and
+      social profiles. Keep it in step with the contact page.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "PoliticalParty",
+            "@id": "https://sdl.org.mk/#party",
+            "name": "Српска демократска лига",
+            "alternateName": [
+              "СДЛ",
+              "SDL",
+              "Srpska demokratska liga",
+              "Serbian Democratic League"
+            ],
+            "url": "https://sdl.org.mk/",
+            "logo": "https://sdl.org.mk/assets/icons/icon-192.png",
+            "image": "https://sdl.org.mk/assets/share/sdl-share.jpg",
+            "email": "info@sdl.org.mk",
+            "telephone": "+389 77 525 016",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Антон Попов 1/1-1",
+              "postalCode": "1000",
+              "addressLocality": "Скопје",
+              "addressCountry": "MK"
+            },
+            "location": {
+              "@type": "Place",
+              "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": 41.98519,
+                "longitude": 21.43383
+              }
+            },
+            "sameAs": [
+              "https://www.facebook.com/profile.php?id=61596135704638",
+              "https://www.instagram.com/srpskademokratskaliga"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://sdl.org.mk/#website",
+            "name": "Српска демократска лига",
+            "alternateName": [
+              "СДЛ",
+              "Srpska demokratska liga"
+            ],
+            "url": "https://sdl.org.mk/",
+            "inLanguage": [
+              "mk",
+              "sr",
+              "en"
+            ],
+            "publisher": {
+              "@id": "https://sdl.org.mk/#party"
+            }
+          }
+        ]
+      }
+    </script>
     <link rel="icon" type="image/x-icon" href="favicon.ico?v=3" sizes="48x48" />
     <link rel="icon" type="image/png" href="assets/icons/favicon-32x32.png?v=3" sizes="32x32" />
     <link rel="icon" type="image/png" href="assets/icons/favicon-16x16.png?v=3" sizes="16x16" />

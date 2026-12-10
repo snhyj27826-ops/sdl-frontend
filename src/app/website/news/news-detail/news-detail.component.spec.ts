@@ -2,7 +2,8 @@
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
-import { provideTranslateService } from '@ngx-translate/core';
+import { Meta, Title } from '@angular/platform-browser';
+import { TranslateService, provideTranslateService } from '@ngx-translate/core';
 import { of, throwError } from 'rxjs';
 import { NewsDetailComponent } from './news-detail.component';
 import { NewsService } from '../news.service';
@@ -99,6 +100,32 @@ describe('NewsDetailComponent', () => {
     expect(component.notFound).toBe(true);
     expect(component.article).toBeNull();
     expect(component.loading).toBe(false);
+  });
+
+  it('describes the article for search engines and brands the title per language', () => {
+    const meta = TestBed.inject(Meta);
+    const title = TestBed.inject(Title);
+    const translate = TestBed.inject(TranslateService);
+    translate.use('mk');
+    meta.updateTag({ name: 'robots', content: 'noindex' });
+    fixture.detectChanges();
+
+    expect(title.getTitle()).toBe('Detailed Article Title | СДЛ');
+    expect(meta.getTag("name='description'")?.content).toBe('Detailed summary');
+    expect(meta.getTag("name='robots'")).toBeNull();
+    expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
+      'https://sdl.org.mk/',
+    );
+
+    translate.use('en');
+    expect(title.getTitle()).toBe('Detailed Article Title | SDL');
+  });
+
+  it('keeps missing articles out of search results', () => {
+    newsServiceSpy.getArticleBySlug.and.returnValue(of(null));
+    fixture.detectChanges();
+    expect(TestBed.inject(Meta).getTag("name='robots'")?.content).toBe('noindex');
+    expect(document.head.querySelector('link[rel="canonical"]')).toBeNull();
   });
 
   it('should set notFound when API throws error', () => {

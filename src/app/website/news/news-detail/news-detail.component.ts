@@ -18,6 +18,7 @@ import {
 import { VideoEmbedComponent } from '../../../shared/components/video-embed/video-embed.component';
 import { NewsService } from '../news.service';
 import { NewsArticle } from '../news.models';
+import { PageMetaService } from '../../../page-meta.service';
 
 export interface ExternalResourceLink {
   url: string;
@@ -50,6 +51,7 @@ export class NewsDetailComponent implements OnInit {
   private readonly translateService = inject(TranslateService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly pageMeta = inject(PageMetaService);
 
   article: NewsArticle | null = null;
   loading = true;
@@ -91,7 +93,11 @@ export class NewsDetailComponent implements OnInit {
         next: (article) => {
           if (article) {
             this.article = article;
-            this.title.setTitle(`${article.title} | SDL`);
+            const brand = this.translateService.getCurrentLang() === 'en' ? 'SDL' : 'СДЛ';
+            this.title.setTitle(`${article.title} | ${brand}`);
+            this.pageMeta.setIndexable(true);
+            this.pageMeta.setCanonical(this.router.url);
+            this.pageMeta.setDescription(article.excerpt);
             this.resourceLinks = this.buildResourceLinks(article);
             this.galleryImages = this.buildGalleryImages(article);
             this.notFound = false;
@@ -100,6 +106,8 @@ export class NewsDetailComponent implements OnInit {
             this.resourceLinks = [];
             this.galleryImages = [];
             this.notFound = true;
+            // The website answers every address, so tell search engines this one is empty.
+            this.pageMeta.setIndexable(false);
           }
           this.loading = false;
           this.cdr.markForCheck();
