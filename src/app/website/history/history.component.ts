@@ -86,6 +86,10 @@ export class HistoryComponent implements OnInit {
 
   private observeLoadMoreTrigger(element: HTMLDivElement): void {
     this.intersectionObserver?.disconnect();
+    // Not on the server: loading more as you scroll is a browser feature.
+    if (typeof IntersectionObserver === 'undefined') {
+      return;
+    }
 
     this.intersectionObserver = new IntersectionObserver(
       ([entry]) => {

@@ -202,19 +202,24 @@ describe('UnderConstructionComponent', () => {
     return fixture.componentInstance;
   };
 
-  it('restores a saved language', () => {
-    localStorage.setItem('language', 'en');
-    expect(create().currentLanguage).toBe('en');
+  it('starts in the language the app chose from the address', () => {
+    TestBed.configureTestingModule({
+      imports: [UnderConstructionComponent],
+      providers: translateProviders,
+    });
+    TestBed.inject(TranslateService).use('en');
+    const fixture = TestBed.createComponent(UnderConstructionComponent);
+    fixture.detectChanges();
+    expect(fixture.componentInstance.currentLanguage).toBe('en');
   });
 
-  it('falls back to Macedonian and persists changes', () => {
-    localStorage.setItem('language', 'xx');
+  it('falls back to Macedonian and switches languages', () => {
     const component = create();
     expect(component.currentLanguage).toBe('mk');
 
     component.setLanguage('sr');
     expect(TestBed.inject(TranslateService).getCurrentLang()).toBe('sr');
-    expect(localStorage.getItem('language')).toBe('sr');
+    expect(component.currentLanguage).toBe('sr');
   });
 });
 

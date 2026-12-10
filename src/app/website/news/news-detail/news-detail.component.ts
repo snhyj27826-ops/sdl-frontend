@@ -18,7 +18,10 @@ import {
 import { VideoEmbedComponent } from '../../../shared/components/video-embed/video-embed.component';
 import { NewsService } from '../news.service';
 import { NewsArticle } from '../news.models';
-import { PageMetaService } from '../../../page-meta.service';
+import { PageMetaService, ShareImage } from '../../../page-meta.service';
+
+/** Longest side of the small copy sdl-backend makes of every news picture. */
+const THUMB_SIZE = 800;
 
 export interface ExternalResourceLink {
   url: string;
@@ -95,6 +98,8 @@ export class NewsDetailComponent implements OnInit {
             this.article = article;
             const brand = this.translateService.getCurrentLang() === 'en' ? 'SDL' : 'СДЛ';
             this.title.setTitle(`${article.title} | ${brand}`);
+            this.pageMeta.setShareTitle(article.title);
+            this.pageMeta.setShareImage(this.shareImage(article), 'article');
             this.pageMeta.setIndexable(true);
             this.pageMeta.setCanonical(this.router.url);
             this.pageMeta.setDescription(article.excerpt);
@@ -106,8 +111,7 @@ export class NewsDetailComponent implements OnInit {
             this.resourceLinks = [];
             this.galleryImages = [];
             this.notFound = true;
-            // The website answers every address, so tell search engines this one is empty.
-            this.pageMeta.setIndexable(false);
+            this.pageMeta.markNotFound();
           }
           this.loading = false;
           this.cdr.markForCheck();
@@ -122,6 +126,21 @@ export class NewsDetailComponent implements OnInit {
           this.cdr.markForCheck();
         },
       });
+  }
+
+  /** The cover for link previews: the smaller copy, which WhatsApp accepts. */
+  private shareImage(article: NewsArticle): ShareImage | undefined {
+    const cover = article.coverImage;
+    if (!cover?.thumb) {
+      return undefined;
+    }
+    const scale = Math.min(1, THUMB_SIZE / Math.max(cover.width, cover.height));
+    return {
+      url: cover.thumb,
+      width: Math.round(cover.width * scale),
+      height: Math.round(cover.height * scale),
+      alt: article.title,
+    };
   }
 
   getCoverImageUrl(article: NewsArticle): string {

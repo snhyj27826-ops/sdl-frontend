@@ -1,10 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
-import { TranslateService, provideTranslateService } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 
 import { HeaderComponent, HeaderMenuItem } from './header.component';
 import { UtilsService } from '@src/app/services/utils.service';
+import { CURRENT_LANGUAGE, Language } from '@src/app/language';
 
 describe('HeaderComponent', () => {
   let fixture: ComponentFixture<HeaderComponent>;
@@ -32,9 +33,7 @@ describe('HeaderComponent', () => {
     { label: 'hidden', route: '/hidden', hidden: true },
   ];
 
-  const setup = (savedLanguage: string | null = null) => {
-    localStorage.removeItem('language');
-    if (savedLanguage) localStorage.setItem('language', savedLanguage);
+  const setup = (language: Language = 'mk') => {
     utils = jasmine.createSpyObj('UtilsService', ['navigateTo']);
 
     TestBed.configureTestingModule({
@@ -44,6 +43,7 @@ describe('HeaderComponent', () => {
         provideRouter([]),
         provideNoopAnimations(),
         { provide: UtilsService, useValue: utils },
+        { provide: CURRENT_LANGUAGE, useValue: language },
       ],
     });
     fixture = TestBed.createComponent(HeaderComponent);
@@ -53,21 +53,35 @@ describe('HeaderComponent', () => {
     el = fixture.nativeElement;
   };
 
-  afterEach(() => localStorage.removeItem('language'));
-
-  it('uses the saved language or falls back to Macedonian', () => {
-    setup('sr');
-    expect(TestBed.inject(TranslateService).getCurrentLang()).toBe('sr');
-    TestBed.resetTestingModule();
-
-    setup('de');
-    expect(TestBed.inject(TranslateService).getCurrentLang()).toBe('mk');
+  afterEach(() => {
+    localStorage.removeItem('language');
+    document.cookie = 'sdl_lang=; path=/; max-age=0';
   });
 
-  it('switches and persists the language', () => {
+  it('links each flag to the same page in that language', async () => {
+    setup('sr');
+    const router = TestBed.inject(Router);
+    router.resetConfig([{ path: '**', children: [] }]);
+    await router.navigateByUrl('/about?tab=1');
+    fixture.detectChanges();
+
+    const links = [...el.querySelectorAll<HTMLAnchorElement>('.language-switcher a')];
+    expect(links.map((a) => [a.getAttribute('hreflang'), a.getAttribute('href')])).toEqual([
+      ['mk', '/about?tab=1'],
+      ['sr', '/sr/about?tab=1'],
+      ['en', '/en/about?tab=1'],
+    ]);
+    expect(links.map((a) => a.getAttribute('aria-current'))).toEqual([null, 'true', null]);
+  });
+
+  it('remembers the chosen language for addresses without a prefix', () => {
     setup();
-    component.switchLanguage('en');
-    expect(TestBed.inject(TranslateService).getCurrentLang()).toBe('en');
+    el.querySelectorAll<HTMLAnchorElement>('.language-switcher a')[2].addEventListener(
+      'click',
+      (event) => event.preventDefault(),
+    );
+    el.querySelectorAll<HTMLAnchorElement>('.language-switcher a')[2].click();
+    expect(document.cookie).toContain('sdl_lang=en');
     expect(localStorage.getItem('language')).toBe('en');
   });
 
@@ -84,7 +98,9 @@ describe('HeaderComponent', () => {
     expect(button.getAttribute('aria-expanded')).toBe('true');
 
     // Nested sections show inline as a labelled group, not as a second flyout.
-    const links = [...el.querySelectorAll('.submenu .submenu-item')].map((a) => a.textContent!.trim());
+    const links = [...el.querySelectorAll('.submenu .submenu-item')].map((a) =>
+      a.textContent!.trim(),
+    );
     expect(links).toEqual(['sdl', 'central']);
     expect(el.querySelector('.submenu-group .submenu-heading')!.textContent).toContain('bodies');
     expect(el.querySelectorAll('.submenu .submenu').length).toBe(0);

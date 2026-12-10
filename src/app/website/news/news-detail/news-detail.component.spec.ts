@@ -121,6 +121,28 @@ describe('NewsDetailComponent', () => {
     expect(title.getTitle()).toBe('Detailed Article Title | SDL');
   });
 
+  it('gives link previews the article title and the small cover', () => {
+    newsServiceSpy.getArticleBySlug.and.returnValue(
+      of({
+        ...mockArticle,
+        coverImage: {
+          url: '/uploads/news/c.jpg',
+          thumb: '/uploads/news/c-small.jpg',
+          width: 1920,
+          height: 1280,
+        },
+      }),
+    );
+    fixture.detectChanges();
+    const meta = TestBed.inject(Meta);
+    const og = (name: string) => meta.getTag(`property='og:${name}'`)?.content;
+    expect(og('title')).toBe('Detailed Article Title');
+    expect(og('description')).toBe('Detailed summary');
+    expect(og('type')).toBe('article');
+    expect(og('image')).toBe('https://sdl.org.mk/uploads/news/c-small.jpg');
+    expect([og('image:width'), og('image:height')]).toEqual(['800', '533']);
+  });
+
   it('keeps missing articles out of search results', () => {
     newsServiceSpy.getArticleBySlug.and.returnValue(of(null));
     fixture.detectChanges();
