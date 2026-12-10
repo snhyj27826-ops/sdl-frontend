@@ -104,13 +104,6 @@ h6 {
   color: var(--color-primary);
 }
 
-.nav-link-active {
-  color: var(--color-primary);
-  font-weight: 700;
-  border-bottom: 2px solid var(--color-primary);
-  padding-bottom: 4px;
-}
-
 /* Material Overrides to match DESIGN.md */
 .mat-mdc-card {
   background: var(--color-white) !important;

@@ -32,32 +32,29 @@
           [class.menu-item-hidden]="item.hidden"
           [class.has-children]="item.hasChildren"
           (mouseenter)="item.hasChildren && openSubmenu(getSubmenuKey(item, i))"
-          (mouseleave)="item.hasChildren && closeSubmenu(getSubmenuKey(item, i))"
+          (mouseleave)="item.hasChildren && closeSubmenuSoon(getSubmenuKey(item, i))"
+          (focusout)="item.hasChildren && onSubmenuFocusOut($event, getSubmenuKey(item, i))"
         >
           @if (item.hasChildren) {
             <button
               class="nav-link nav-link-button"
-              (click)="toggleSubmenu(getSubmenuKey(item, i), $event)"
-              (touchend)="toggleSubmenu(getSubmenuKey(item, i), $event)"
+              [class.open]="isSubmenuOpen(getSubmenuKey(item, i))"
+              [class.nav-link-active]="isSectionActive(item)"
+              aria-haspopup="true"
+              [attr.aria-expanded]="isSubmenuOpen(getSubmenuKey(item, i))"
+              (click)="toggleDropdown(getSubmenuKey(item, i), $event)"
+              (touchend)="toggleDropdown(getSubmenuKey(item, i), $event)"
             >
               {{ item.label | translate }}
-              <span class="dropdown-icon">▼</span>
+              <span class="dropdown-icon material-symbols-outlined" aria-hidden="true">
+                expand_more
+              </span>
             </button>
             @if (isSubmenuOpen(getSubmenuKey(item, i))) {
               <div class="submenu">
-                @for (subitem of item.children; track subitem.route; let j = $index) {
-                  <ng-container
-                    *ngTemplateOutlet="
-                      menuItemTemplate;
-                      context: {
-                        $implicit: subitem,
-                        level: 1,
-                        index: j,
-                        parentKey: getSubmenuKey(item, i),
-                      }
-                    "
-                  ></ng-container>
-                }
+                <ng-container
+                  *ngTemplateOutlet="submenuItemsTemplate; context: { $implicit: item.children }"
+                ></ng-container>
               </div>
             }
           } @else {
@@ -75,61 +72,29 @@
       }
     </div>
 
-    <ng-template
-      #menuItemTemplate
-      let-item
-      let-level="level"
-      let-index="index"
-      let-parentKey="parentKey"
-    >
-      <div
-        class="nav-link-wrapper menu-item-level-{{ level }}"
-        [hidden]="item.hidden"
-        [class.menu-item-hidden]="item.hidden"
-        [class.has-children]="item.hasChildren"
-        (mouseenter)="item.hasChildren && openSubmenu(parentKey + '-' + getSubmenuKey(item, index))"
-        (mouseleave)="
-          item.hasChildren && closeSubmenu(parentKey + '-' + getSubmenuKey(item, index))
-        "
-      >
-        @if (item.hasChildren) {
-          <button
-            class="nav-link nav-link-button submenu-item"
-            (click)="toggleSubmenu(parentKey + '-' + getSubmenuKey(item, index), $event)"
-            (touchend)="toggleSubmenu(parentKey + '-' + getSubmenuKey(item, index), $event)"
-          >
-            {{ item.label | translate }}
-            <span class="dropdown-icon">▶</span>
-          </button>
-          @if (isSubmenuOpen(parentKey + '-' + getSubmenuKey(item, index))) {
-            <div class="submenu">
-              @for (subitem of item.children; track subitem.route; let k = $index) {
-                <ng-container
-                  *ngTemplateOutlet="
-                    menuItemTemplate;
-                    context: {
-                      $implicit: subitem,
-                      level: level + 1,
-                      index: k,
-                      parentKey: parentKey + '-' + getSubmenuKey(item, index),
-                    }
-                  "
-                ></ng-container>
-              }
+    <!-- Dropdown contents: links, and sections with children as labelled groups -->
+    <ng-template #submenuItemsTemplate let-items>
+      @for (item of items; track item.route) {
+        @if (!item.hidden) {
+          @if (item.hasChildren) {
+            <div class="submenu-group" role="group" [attr.aria-label]="item.label | translate">
+              <div class="submenu-heading">{{ item.label | translate }}</div>
+              <ng-container
+                *ngTemplateOutlet="submenuItemsTemplate; context: { $implicit: item.children }"
+              ></ng-container>
             </div>
+          } @else {
+            <a
+              class="submenu-item"
+              [routerLink]="item.opensInNewTab ? null : item.route"
+              routerLinkActive="nav-link-active"
+              (click)="item.action && item.action(); closeAllSubmenus()"
+            >
+              {{ item.label | translate }}
+            </a>
           }
-        } @else {
-          <a
-            class="nav-link submenu-item"
-            [routerLink]="item.opensInNewTab ? null : item.route"
-            routerLinkActive="nav-link-active"
-            [routerLinkActiveOptions]="{ exact: item.route === '/' }"
-            (click)="item.action && item.action()"
-          >
-            {{ item.label | translate }}
-          </a>
         }
-      </div>
+      }
     </ng-template>
 
     @if (showApplicationButton) {
@@ -145,7 +110,12 @@
       </button>
     }
 
-    <button class="hamburger-btn" (click)="toggleMobileMenu()" aria-label="Open menu">
+    <button
+      class="hamburger-btn"
+      (click)="toggleMobileMenu()"
+      aria-label="Open menu"
+      [attr.aria-expanded]="isMobileMenuOpen"
+    >
       <span class="material-symbols-outlined">menu</span>
     </button>
   </nav>
@@ -153,23 +123,19 @@
 
 @if (isMobileMenuOpen) {
   <div class="mobile-menu-overlay">
-    <div class="mobile-menu-container">
-      <!-- Mobile Header -->
+    <div class="mobile-menu-backdrop" (click)="closeMobileMenu()"></div>
+
+    <aside class="mobile-menu-container" role="dialog" aria-modal="true" aria-label="Menu">
       <div class="mobile-menu-header">
         <a class="logo" routerLink="/" aria-label="SDL homepage" (click)="closeMobileMenu()">
-          <img
-            src="assets/sdl-logo.png"
-            alt="SDL Logo"
-            class="logo-image"
-          />
+          <img src="assets/sdl-logo.png" alt="SDL Logo" class="logo-image" />
         </a>
-        <button class="close-btn" (click)="toggleMobileMenu()" aria-label="Close menu">
+        <button class="close-btn" (click)="closeMobileMenu()" aria-label="Close menu">
           <span class="material-symbols-outlined">close</span>
         </button>
       </div>
 
-      <!-- Mobile Body (Links) -->
-      <div class="mobile-menu-body">
+      <nav class="mobile-menu-body">
         <ul class="mobile-nav-list">
           @for (item of menuItems; track item.route; let i = $index) {
             <li
@@ -181,13 +147,12 @@
               @if (item.hasChildren) {
                 <button
                   class="mobile-nav-link-btn"
-                  [class.active]="isSubmenuOpen(getSubmenuKey(item, i))"
+                  [class.open]="isSubmenuOpen(getSubmenuKey(item, i))"
+                  [attr.aria-expanded]="isSubmenuOpen(getSubmenuKey(item, i))"
                   (click)="toggleSubmenu(getSubmenuKey(item, i))"
                 >
                   <span class="mobile-nav-label">{{ item.label | translate }}</span>
-                  <span class="chevron-icon material-symbols-outlined">
-                    {{ isSubmenuOpen(getSubmenuKey(item, i)) ? 'expand_more' : 'chevron_right' }}
-                  </span>
+                  <span class="chevron-icon material-symbols-outlined">expand_more</span>
                 </button>
 
                 @if (isSubmenuOpen(getSubmenuKey(item, i))) {
@@ -215,13 +180,12 @@
                   (click)="item.action && item.action(); closeMobileMenu()"
                 >
                   <span class="mobile-nav-label">{{ item.label | translate }}</span>
-                  <span class="chevron-icon material-symbols-outlined">chevron_right</span>
                 </a>
               }
             </li>
           }
         </ul>
-      </div>
+      </nav>
 
       <ng-template #mobileMenuItemTemplate let-item let-index="index" let-parentKey="parentKey">
         <li
@@ -232,17 +196,12 @@
           @if (item.hasChildren) {
             <button
               class="mobile-nav-link-btn"
-              [class.active]="isSubmenuOpen(parentKey + '-' + getSubmenuKey(item, index))"
+              [class.open]="isSubmenuOpen(parentKey + '-' + getSubmenuKey(item, index))"
+              [attr.aria-expanded]="isSubmenuOpen(parentKey + '-' + getSubmenuKey(item, index))"
               (click)="toggleSubmenu(parentKey + '-' + getSubmenuKey(item, index))"
             >
               <span class="mobile-nav-label">{{ item.label | translate }}</span>
-              <span class="chevron-icon material-symbols-outlined">
-                {{
-                  isSubmenuOpen(parentKey + '-' + getSubmenuKey(item, index))
-                    ? 'expand_more'
-                    : 'chevron_right'
-                }}
-              </span>
+              <span class="chevron-icon material-symbols-outlined">expand_more</span>
             </button>
             @if (isSubmenuOpen(parentKey + '-' + getSubmenuKey(item, index))) {
               <ul class="mobile-submenu-list">
@@ -273,7 +232,6 @@
         </li>
       </ng-template>
 
-      <!-- Mobile Footer (Primary button) -->
       @if (showPrimaryButton) {
         <div class="mobile-menu-footer">
           <button class="register-btn" (click)="handleMobilePrimaryClick()">
@@ -282,6 +240,6 @@
           </button>
         </div>
       }
-    </div>
+    </aside>
   </div>
 }
