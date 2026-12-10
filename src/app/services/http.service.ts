@@ -21,6 +21,39 @@ export interface ContactMessageRequest {
   consent: boolean;
 }
 
+export const VOLUNTEER_INTERESTS = [
+  'field',
+  'events',
+  'social_media',
+  'media',
+  'translation',
+  'it',
+  'other',
+] as const;
+export type VolunteerInterest = (typeof VOLUNTEER_INTERESTS)[number];
+
+export interface VolunteerRequest {
+  fullName: string;
+  municipality: string;
+  phone: string;
+  email: string;
+  interests: VolunteerInterest[];
+  message: string;
+  locale: string;
+  consent: boolean;
+}
+
+// A local (municipal) organisation, in the visitor's language. Empty
+// strings are details the party has not published.
+export interface PublicBranch {
+  _id: string;
+  name: string;
+  address: string;
+  contactName: string;
+  phone: string;
+  email: string;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -124,5 +157,15 @@ export class HttpService {
 
   public sendContactMessage(body: ContactMessageRequest): Observable<unknown> {
     return this.http.post(`${env.backendUrl}/${env.backendPrefix}/contact`, body);
+  }
+
+  public signUpVolunteer(body: VolunteerRequest): Observable<unknown> {
+    return this.http.post(`${env.backendUrl}/${env.backendPrefix}/volunteers`, body);
+  }
+
+  public getBranches(locale: string = 'en'): Observable<PublicBranch[]> {
+    return this.http.get<PublicBranch[]>(`${env.backendUrl}/${env.backendPrefix}/branches`, {
+      params: { locale },
+    });
   }
 }

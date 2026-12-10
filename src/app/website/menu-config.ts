@@ -59,6 +59,16 @@ export function getWebsiteMenuItems(
           action: () => utils.navigateTo('organization/secretary-general'),
           hidden: true,
         },
+        {
+          label: 'branches',
+          route: '/organization/branches',
+          action: () => utils.navigateTo('organization/branches'),
+        },
+        {
+          label: 'volunteer',
+          route: '/volunteer',
+          action: () => utils.navigateTo('volunteer'),
+        },
       ],
     },
     {

@@ -1,0 +1,199 @@
+<div class="contact-container">
+  <div class="contact-header">
+    <h1 class="headline-xl">{{ 'VOLUNTEER_TITLE' | translate }}</h1>
+    <p class="body-lg">{{ 'VOLUNTEER_DESCRIPTION' | translate }}</p>
+  </div>
+
+  <div class="contact-content">
+    <aside class="contact-sidebar">
+      <mat-card class="sidebar-card">
+        <h3 class="sidebar-title">{{ 'VOLUNTEER_WHY_TITLE' | translate }}</h3>
+        <ul class="why-list">
+          <li>{{ 'VOLUNTEER_WHY_1' | translate }}</li>
+          <li>{{ 'VOLUNTEER_WHY_2' | translate }}</li>
+          <li>{{ 'VOLUNTEER_WHY_3' | translate }}</li>
+        </ul>
+      </mat-card>
+
+      <mat-card class="sidebar-card">
+        <h3 class="sidebar-title">{{ 'VOLUNTEER_MEMBER_TITLE' | translate }}</h3>
+        <p class="body-sm">{{ 'VOLUNTEER_MEMBER_TEXT' | translate }}</p>
+        <a mat-stroked-button routerLink="/apply">{{ 'HEADER_APPLICATION_BUTTON' | translate }}</a>
+        <p class="body-sm branches-link">
+          <a routerLink="/organization/branches">{{ 'VOLUNTEER_BRANCHES_LINK' | translate }}</a>
+        </p>
+      </mat-card>
+    </aside>
+
+    <main class="contact-form-section">
+      <mat-card class="form-card">
+        <div class="form-header">
+          <div class="icon-container">
+            <mat-icon>volunteer_activism</mat-icon>
+          </div>
+          <div>
+            <h2 class="headline-lg">{{ 'VOLUNTEER_FORM_TITLE' | translate }}</h2>
+            <p class="body-sm text-tertiary">{{ 'VOLUNTEER_FORM_SUBTITLE' | translate }}</p>
+          </div>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="contact-form" novalidate>
+          @if (hasSubmitted()) {
+            <p class="form-feedback success" role="status">
+              {{ 'VOLUNTEER_SUCCESS_MESSAGE' | translate }}
+            </p>
+          }
+          @if (hasSubmitError()) {
+            <p class="form-feedback error" role="alert">
+              {{ 'VOLUNTEER_ERROR_MESSAGE' | translate }}
+            </p>
+          }
+
+          <div class="form-row">
+            <div class="form-field-half">
+              <label class="label-md" for="fullName"
+                >{{ 'VOLUNTEER_NAME_LABEL' | translate }} *</label
+              >
+              <mat-form-field appearance="outline">
+                <mat-icon matPrefix>person</mat-icon>
+                <input
+                  matInput
+                  id="fullName"
+                  formControlName="fullName"
+                  maxlength="100"
+                  autocomplete="name"
+                />
+                <mat-error>{{ 'VOLUNTEER_REQUIRED' | translate }}</mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="form-field-half">
+              <label class="label-md" for="municipality"
+                >{{ 'VOLUNTEER_MUNICIPALITY_LABEL' | translate }} *</label
+              >
+              <mat-form-field appearance="outline">
+                <mat-icon matPrefix>location_city</mat-icon>
+                <input
+                  matInput
+                  id="municipality"
+                  formControlName="municipality"
+                  maxlength="100"
+                  autocomplete="address-level2"
+                />
+                <mat-error>{{ 'VOLUNTEER_REQUIRED' | translate }}</mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field-half">
+              <label class="label-md" for="phone"
+                >{{ 'VOLUNTEER_PHONE_LABEL' | translate }} *</label
+              >
+              <mat-form-field appearance="outline">
+                <mat-icon matPrefix>phone</mat-icon>
+                <input
+                  matInput
+                  id="phone"
+                  type="tel"
+                  formControlName="phone"
+                  maxlength="40"
+                  autocomplete="tel"
+                  placeholder="+389 70 123 456"
+                />
+                <mat-error>{{
+                  (form.controls.phone.hasError('pattern')
+                    ? 'VOLUNTEER_PHONE_INVALID'
+                    : 'VOLUNTEER_REQUIRED'
+                  ) | translate
+                }}</mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="form-field-half">
+              <label class="label-md" for="email"
+                >{{ 'VOLUNTEER_EMAIL_LABEL' | translate }} *</label
+              >
+              <mat-form-field appearance="outline">
+                <mat-icon matPrefix>email</mat-icon>
+                <input
+                  matInput
+                  id="email"
+                  type="email"
+                  formControlName="email"
+                  maxlength="254"
+                  autocomplete="email"
+                />
+                <mat-error>{{
+                  (form.controls.email.hasError('email')
+                    ? 'CONTACT_VALIDATION_EMAIL_INVALID'
+                    : 'VOLUNTEER_REQUIRED'
+                  ) | translate
+                }}</mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <fieldset class="interests" [disabled]="isSubmitting()">
+            <legend class="label-md">{{ 'VOLUNTEER_INTERESTS_LABEL' | translate }}</legend>
+            <div class="interest-grid">
+              @for (interest of interestOptions; track interest) {
+                <mat-checkbox
+                  color="primary"
+                  [checked]="interests().includes(interest)"
+                  (change)="toggleInterest(interest, $event.checked)"
+                >
+                  {{ 'VOLUNTEER_INTEREST_' + interest | translate }}
+                </mat-checkbox>
+              }
+            </div>
+          </fieldset>
+
+          <div class="form-field-full">
+            <label class="label-md" for="message">{{
+              'VOLUNTEER_MESSAGE_LABEL' | translate
+            }}</label>
+            <mat-form-field appearance="outline">
+              <textarea
+                matInput
+                id="message"
+                formControlName="message"
+                maxlength="2000"
+                rows="4"
+                [placeholder]="'VOLUNTEER_MESSAGE_PLACEHOLDER' | translate"
+              ></textarea>
+            </mat-form-field>
+          </div>
+
+          <div class="consent-container">
+            <mat-checkbox formControlName="consent" color="primary">
+              <span class="body-sm">{{ 'VOLUNTEER_CONSENT' | translate }}</span>
+            </mat-checkbox>
+            @if (form.controls.consent.touched && form.controls.consent.invalid) {
+              <p class="form-feedback error" role="alert">
+                {{ 'CONTACT_VALIDATION_CONSENT_REQUIRED' | translate }}
+              </p>
+            }
+          </div>
+
+          <div class="submit-container">
+            <button
+              mat-flat-button
+              color="primary"
+              type="submit"
+              class="submit-button"
+              [disabled]="isSubmitting()"
+            >
+              <span>{{
+                (isSubmitting() ? 'CONTACT_SUBMITTING' : 'VOLUNTEER_SUBMIT') | translate
+              }}</span>
+              <mat-icon [class.spinner]="isSubmitting()">
+                {{ isSubmitting() ? 'sync' : 'send' }}
+              </mat-icon>
+            </button>
+          </div>
+        </form>
+      </mat-card>
+    </main>
+  </div>
+</div>

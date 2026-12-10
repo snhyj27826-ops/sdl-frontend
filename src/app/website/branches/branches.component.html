@@ -1,0 +1,67 @@
+<div class="branches-page">
+  <section class="hero">
+    <span class="badge">{{ 'BRANCHES_BADGE' | translate }}</span>
+    <h1>{{ 'BRANCHES_TITLE' | translate }}</h1>
+    <p>{{ 'BRANCHES_SUBTITLE' | translate }}</p>
+  </section>
+
+  <div class="content">
+    @if (loading()) {
+      <p class="state" role="status">{{ 'BRANCHES_LOADING' | translate }}</p>
+    } @else if (error()) {
+      <p class="state" role="alert">{{ 'BRANCHES_ERROR' | translate }}</p>
+    } @else {
+      <ul class="grid">
+        @for (branch of branches(); track branch._id) {
+          <li class="card">
+            <h2>{{ branch.name }}</h2>
+            @if (branch.contactName) {
+              <p class="row">
+                <mat-icon aria-hidden="true">person</mat-icon>
+                <span>{{ branch.contactName }}</span>
+              </p>
+            }
+            @if (branch.address) {
+              <p class="row">
+                <mat-icon aria-hidden="true">location_on</mat-icon>
+                <a
+                  [href]="mapLink(branch.address, branch.name)"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >{{ branch.address }}</a
+                >
+              </p>
+            }
+            @if (branch.phone) {
+              <p class="row">
+                <mat-icon aria-hidden="true">phone</mat-icon>
+                <a [href]="telLink(branch.phone)">{{ branch.phone }}</a>
+              </p>
+            }
+            @if (branch.email) {
+              <p class="row">
+                <mat-icon aria-hidden="true">mail</mat-icon>
+                <a [href]="'mailto:' + branch.email">{{ branch.email }}</a>
+              </p>
+            }
+          </li>
+        } @empty {
+          <li class="state">{{ 'BRANCHES_EMPTY' | translate }}</li>
+        }
+      </ul>
+    }
+
+    <section class="cta">
+      <div>
+        <h2>{{ 'BRANCHES_CTA_TITLE' | translate }}</h2>
+        <p>{{ 'BRANCHES_CTA_TEXT' | translate }}</p>
+      </div>
+      <div class="cta-buttons">
+        <a class="button primary" routerLink="/volunteer">{{
+          'BRANCHES_CTA_VOLUNTEER' | translate
+        }}</a>
+        <a class="button" routerLink="/contact">{{ 'contact' | translate }}</a>
+      </div>
+    </section>
+  </div>
+</div>
