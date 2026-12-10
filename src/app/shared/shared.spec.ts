@@ -115,7 +115,7 @@ describe('FieldErrorComponent', () => {
 });
 
 describe('FooterComponent', () => {
-  it('renders links to volunteering, local organisations and contact', () => {
+  it('renders links to volunteering, local organisations, contact and the privacy policy', () => {
     TestBed.configureTestingModule({
       imports: [FooterComponent],
       providers: [...translateProviders, provideRouter([])],
@@ -126,7 +126,7 @@ describe('FooterComponent', () => {
       (a: HTMLAnchorElement) => a.getAttribute('href'),
     );
     expect(links).toEqual(
-      jasmine.arrayContaining(['/volunteer', '/organization/branches', '/contact']),
+      jasmine.arrayContaining(['/volunteer', '/organization/branches', '/contact', '/privacy']),
     );
   });
 });
