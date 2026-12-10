@@ -12,7 +12,7 @@ import {
   VideoCategory,
 } from './videos.models';
 
-export const VIDEOS_PAGE_SIZE = 12;
+export const VIDEOS_PAGE_SIZE = 15;
 
 type CategoryTab = VideoCategory | 'all';
 
