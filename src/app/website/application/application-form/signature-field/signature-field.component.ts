@@ -5,9 +5,12 @@ import {
   Component,
   ElementRef,
   OnDestroy,
+  PLATFORM_ID,
   ViewChild,
   forwardRef,
+  inject,
 } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import {
   AbstractControl,
   ControlValueAccessor,
@@ -48,6 +51,7 @@ export interface Signature {
 export class SignatureFieldComponent
   implements ControlValueAccessor, Validator, AfterViewInit, OnDestroy
 {
+  private readonly platformId = inject(PLATFORM_ID);
   @ViewChild('canvas') canvasRef!: ElementRef<HTMLCanvasElement>;
   @ViewChild('fileInput') fileInputRef!: ElementRef<HTMLInputElement>;
 
@@ -162,7 +166,8 @@ export class SignatureFieldComponent
 
   private initCanvas(): void {
     const canvas = this.canvasRef?.nativeElement;
-    if (!canvas) return;
+    // Drawing needs a real canvas: only in the browser, not on the server.
+    if (!canvas || !isPlatformBrowser(this.platformId)) return;
     this.ctx = canvas.getContext('2d');
     if (this.ctx) {
       this.ctx.strokeStyle = '#1a2b4a';

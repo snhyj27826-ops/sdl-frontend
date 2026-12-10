@@ -1,6 +1,7 @@
 import {
-  AfterViewInit,
   Component,
+  DOCUMENT,
+  afterNextRender,
   ElementRef,
   Input,
   Output,
@@ -12,11 +13,14 @@ import {
   inject,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { UtilsService } from '@src/app/services/utils.service';
-import { MatIconButton } from '@angular/material/button';
+import { MatIconAnchor } from '@angular/material/button';
 import { MatTooltip } from '@angular/material/tooltip';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { filter, map } from 'rxjs';
+import { CURRENT_LANGUAGE, LANGUAGE_COOKIE, Language, localizePath } from '@src/app/language';
 
 export interface HeaderMenuItem {
   label: string;
@@ -33,9 +37,9 @@ export interface HeaderMenuItem {
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
   standalone: true,
-  imports: [CommonModule, TranslatePipe, MatIconButton, MatTooltip, RouterLink, RouterLinkActive],
+  imports: [CommonModule, TranslatePipe, MatIconAnchor, MatTooltip, RouterLink, RouterLinkActive],
 })
-export class HeaderComponent implements OnChanges, AfterViewInit, OnDestroy {
+export class HeaderComponent implements OnChanges, OnDestroy {
   @Input() menuItems: HeaderMenuItem[] = [];
   @Input() logoText: string = 'СДЛ';
   @Input() primaryButtonLabel: string = 'SIGN_IN';
@@ -50,27 +54,65 @@ export class HeaderComponent implements OnChanges, AfterViewInit, OnDestroy {
   private resizeObserver?: ResizeObserver;
   private closeTimer?: ReturnType<typeof setTimeout>;
   private readonly router = inject(Router);
+  private readonly document = inject(DOCUMENT);
+  public readonly currentLanguage = inject(CURRENT_LANGUAGE);
+  /** The page being shown, below the language prefix; a signal so the flags follow navigation. */
+  private readonly currentUrl = toSignal(
+    this.router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+      map((event) => event.urlAfterRedirects),
+    ),
+    { initialValue: this.router.url },
+  );
+
+  public readonly languages: { code: Language; label: string; name: string }[] = [
+    { code: 'mk', label: 'MACEDONIAN', name: 'Македонски' },
+    { code: 'sr', label: 'SERBIAN', name: 'Српски' },
+    { code: 'en', label: 'ENGLISH', name: 'English' },
+  ];
 
   /** How long a desktop dropdown stays open after the pointer leaves it. */
   static readonly CLOSE_DELAY_MS = 200;
 
   constructor(
-    private translate: TranslateService,
     private utils: UtilsService,
     private elementRef: ElementRef<HTMLElement>,
   ) {
-    translate.setFallbackLang('mk');
-    const savedLang = localStorage.getItem('language');
-    this.translate.use(
-      savedLang === 'en' || savedLang === 'sr' || savedLang === 'mk' ? savedLang : 'mk',
-    );
+    // Expose the header's rendered height (flags bar + menubar) so pages can size
+    // full-viewport sections, e.g. the homepage hero carousel. Browser only.
+    afterNextRender(() => {
+      const host = this.elementRef.nativeElement;
+      const setHeight = () =>
+        this.document.documentElement.style.setProperty(
+          '--app-header-height',
+          `${host.getBoundingClientRect().height}px`,
+        );
+      setHeight();
+      if (typeof ResizeObserver !== 'undefined') {
+        this.resizeObserver = new ResizeObserver(setHeight);
+        this.resizeObserver.observe(host);
+      }
+    });
   }
 
   public ngOnChanges(changes: SimpleChanges): void {}
 
-  public switchLanguage(lang: string) {
-    this.translate.use(lang);
-    localStorage.setItem('language', lang);
+  /** The page being shown, in another language: /news → /sr/news. */
+  public languageUrl(lang: Language): string {
+    return localizePath(this.currentUrl(), lang);
+  }
+
+  /**
+   * Remembers the choice, so links without a language prefix open in it
+   * (the server reads the cookie). The link itself then loads the page.
+   */
+  public rememberLanguage(lang: Language): void {
+    this.document.cookie = `${LANGUAGE_COOKIE}=${lang}; path=/; max-age=31536000; samesite=lax`;
+    try {
+      localStorage.setItem('language', lang);
+    } catch {
+      // Storage blocked: the cookie is enough.
+    }
   }
 
   public handlePrimaryButtonClick(): void {
@@ -163,16 +205,12 @@ export class HeaderComponent implements OnChanges, AfterViewInit, OnDestroy {
 
   public toggleMobileMenu(): void {
     this.isMobileMenuOpen = !this.isMobileMenuOpen;
-    if (this.isMobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    this.document.body.style.overflow = this.isMobileMenuOpen ? 'hidden' : '';
   }
 
   public closeMobileMenu(): void {
     this.isMobileMenuOpen = false;
-    document.body.style.overflow = '';
+    this.document.body.style.overflow = '';
   }
 
   @HostListener('document:keydown.escape')
@@ -191,27 +229,10 @@ export class HeaderComponent implements OnChanges, AfterViewInit, OnDestroy {
     this.utils.navigateTo('dashboard/register');
   }
 
-  public ngAfterViewInit(): void {
-    // Expose the header's rendered height (flags bar + menubar) so pages can size
-    // full-viewport sections, e.g. the homepage hero carousel.
-    const host = this.elementRef.nativeElement;
-    const setHeight = () =>
-      document.documentElement.style.setProperty(
-        '--app-header-height',
-        `${host.getBoundingClientRect().height}px`,
-      );
-
-    setHeight();
-    if (typeof ResizeObserver !== 'undefined') {
-      this.resizeObserver = new ResizeObserver(setHeight);
-      this.resizeObserver.observe(host);
-    }
-  }
-
   public ngOnDestroy(): void {
     this.cancelClose();
-    document.body.style.overflow = '';
+    this.document.body.style.overflow = '';
     this.resizeObserver?.disconnect();
-    document.documentElement.style.removeProperty('--app-header-height');
+    this.document.documentElement.style.removeProperty('--app-header-height');
   }
 }

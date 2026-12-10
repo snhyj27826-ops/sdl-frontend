@@ -31,8 +31,12 @@ export class LocalizedTitleStrategy extends TitleStrategy {
     this.routerState = routerState;
     const titleKey = this.buildTitle(routerState);
     if (titleKey) {
-      this.documentTitle.setTitle(this.translate.instant(titleKey));
+      const title = this.translate.instant(titleKey);
+      this.documentTitle.setTitle(title);
+      this.pageMeta.setShareTitle(title);
     }
+    // Pages with their own picture (news articles) replace it after loading.
+    this.pageMeta.setShareImage();
 
     const data = deepestData(routerState?.root);
     const indexable = !data['noindex'];

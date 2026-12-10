@@ -22,15 +22,13 @@ export class UnderConstructionComponent implements OnInit {
   constructor(private readonly translate: TranslateService) {}
 
   public ngOnInit(): void {
-    const savedLanguage = localStorage.getItem('language');
-    const language = isSupportedLanguage(savedLanguage) ? savedLanguage : 'mk';
-
-    this.setLanguage(language);
+    // The app already chose the language from the address.
+    const current = this.translate.getCurrentLang();
+    this.currentLanguage = isSupportedLanguage(current) ? current : 'mk';
   }
 
   public setLanguage(language: SupportedLanguage): void {
     this.currentLanguage = language;
     this.translate.use(language);
-    localStorage.setItem('language', language);
   }
 }

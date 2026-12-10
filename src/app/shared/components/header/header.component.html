@@ -1,22 +1,22 @@
 <header class="main-header">
   <div class="header-top">
-    <div class="language-switcher">
-      <button
-        mat-icon-button
-        (click)="switchLanguage('mk')"
-        [matTooltip]="'MACEDONIAN' | translate"
-      >
-        <img src="assets/flags/mk.svg" alt="Macedonian" />
-      </button>
-
-      <button mat-icon-button (click)="switchLanguage('sr')" [matTooltip]="'SERBIAN' | translate">
-        <img src="assets/flags/sr.svg" alt="Serbian" />
-      </button>
-
-      <button mat-icon-button (click)="switchLanguage('en')" [matTooltip]="'ENGLISH' | translate">
-        <img src="assets/flags/en.svg" alt="English" />
-      </button>
-    </div>
+    <!-- Plain links, so search engines find every language version. -->
+    <nav class="language-switcher" aria-label="Language">
+      @for (lang of languages; track lang.code) {
+        <a
+          mat-icon-button
+          [href]="languageUrl(lang.code)"
+          [attr.hreflang]="lang.code"
+          [attr.lang]="lang.code"
+          [attr.aria-current]="lang.code === currentLanguage ? 'true' : null"
+          [class.current]="lang.code === currentLanguage"
+          [matTooltip]="lang.label | translate"
+          (click)="rememberLanguage(lang.code)"
+        >
+          <img [src]="'assets/flags/' + lang.code + '.svg'" [alt]="lang.name" />
+        </a>
+      }
+    </nav>
   </div>
 
   <nav class="nav-container">

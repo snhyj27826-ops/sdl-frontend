@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Meta } from '@angular/platform-browser';
 
+import { CURRENT_LANGUAGE } from './language';
 import { PageMetaService, SITE_URL, summarize } from './page-meta.service';
 
 describe('PageMetaService', () => {
@@ -15,7 +16,9 @@ describe('PageMetaService', () => {
   });
 
   afterEach(() => {
-    document.head.querySelector('link[rel="canonical"]')?.remove();
+    document.head
+      .querySelectorAll('link[rel="canonical"], link[hreflang]')
+      .forEach((link) => link.remove());
     meta.removeTag("name='robots'");
   });
 
@@ -32,6 +35,21 @@ describe('PageMetaService', () => {
     service.setCanonical('/');
     expect(canonical()).toBe(`${SITE_URL}/`);
     expect(document.head.querySelectorAll('link[rel="canonical"]').length).toBe(1);
+  });
+
+  it('lists the page in every language, from the page language', () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [{ provide: CURRENT_LANGUAGE, useValue: 'sr' }] });
+    TestBed.inject(PageMetaService).setCanonical('/news/prv-kongres');
+    const href = (selector: string) => document.head.querySelector(selector)?.getAttribute('href');
+    expect(href('link[rel="canonical"]')).toBe(`${SITE_URL}/sr/news/prv-kongres`);
+    expect(href('link[hreflang="mk"]')).toBe(`${SITE_URL}/news/prv-kongres`);
+    expect(href('link[hreflang="sr"]')).toBe(`${SITE_URL}/sr/news/prv-kongres`);
+    expect(href('link[hreflang="en"]')).toBe(`${SITE_URL}/en/news/prv-kongres`);
+    expect(href('link[hreflang="x-default"]')).toBe(`${SITE_URL}/news/prv-kongres`);
+
+    TestBed.inject(PageMetaService).setIndexable(false);
+    expect(document.head.querySelectorAll('link[hreflang]').length).toBe(0);
   });
 
   it('marks pages noindex and drops their canonical link', () => {

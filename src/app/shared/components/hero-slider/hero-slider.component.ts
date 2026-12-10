@@ -29,7 +29,7 @@ export class HeroSliderComponent implements AfterViewInit {
       title: 'HERO_SLIDER_ABOUT_TITLE',
       subtitle: 'HERO_SLIDER_ABOUT_SUBTITLE',
       buttonText: 'HERO_SLIDER_ABOUT_BUTTON',
-      buttonLink: '/about/organization',
+      buttonLink: '/about',
     },
     {
       imageUrl: 'assets/carousel/screen2.png',
@@ -48,6 +48,10 @@ export class HeroSliderComponent implements AfterViewInit {
   ];
 
   ngAfterViewInit(): void {
-    this.swiper.nativeElement.initialize();
+    // The Swiper element exists only in the browser (registered in main.ts).
+    const swiper = this.swiper.nativeElement as { initialize?: () => void };
+    if (typeof swiper.initialize === 'function') {
+      swiper.initialize();
+    }
   }
 }

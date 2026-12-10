@@ -1,27 +1,22 @@
-import { provideRouter, TitleStrategy, withInMemoryScrolling } from '@angular/router';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { provideHttpClient } from '@angular/common/http';
-import { provideTranslateService } from '@ngx-translate/core';
-import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { register } from 'swiper/element/bundle';
 
 import { AppComponent } from './app/app.component';
-import { routes } from './app/app.routes';
-import { LocalizedTitleStrategy } from './app/localized-title.strategy';
+import { appConfig } from './app/app.config';
+import { LANGUAGE_COOKIE, isLanguage } from './app/language';
+
+// Visitors who chose Serbian or English before the language moved into the
+// address only have it in localStorage: copy it into the cookie the server
+// reads, so their next visit opens in that language.
+try {
+  const saved = localStorage.getItem('language');
+  if (isLanguage(saved) && !document.cookie.includes(`${LANGUAGE_COOKIE}=`)) {
+    document.cookie = `${LANGUAGE_COOKIE}=${saved}; path=/; max-age=31536000; samesite=lax`;
+  }
+} catch {
+  // Storage blocked (private mode): nothing to carry over.
+}
 
 register();
 
-bootstrapApplication(AppComponent, {
-  providers: [
-    provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'top' })),
-    provideHttpClient(),
-    { provide: TitleStrategy, useClass: LocalizedTitleStrategy },
-
-    provideTranslateService({
-      loader: provideTranslateHttpLoader({
-        prefix: './assets/i18n/',
-        suffix: '.json',
-      }),
-    }),
-  ],
-});
+bootstrapApplication(AppComponent, appConfig).catch((error) => console.error(error));

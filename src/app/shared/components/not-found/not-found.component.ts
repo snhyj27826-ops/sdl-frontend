@@ -1,4 +1,5 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { PageMetaService } from '@src/app/page-meta.service';
 import { TranslatePipe } from '@ngx-translate/core';
 import {
   HeaderComponent,
@@ -30,7 +31,7 @@ export class NotFoundComponent {
       icon: 'groups',
       title: 'NOT_FOUND_TEAM_TITLE',
       description: 'NOT_FOUND_TEAM_DESCRIPTION',
-      route: 'about/organization',
+      route: 'public-information/party-bodies/central-committee',
     },
     {
       icon: 'mail',
@@ -45,6 +46,7 @@ export class NotFoundComponent {
     statute: StatuteService,
   ) {
     this.menuItems = getWebsiteMenuItems(this.utils, statute);
+    inject(PageMetaService).markNotFound();
   }
 
   public goHome(): void {
