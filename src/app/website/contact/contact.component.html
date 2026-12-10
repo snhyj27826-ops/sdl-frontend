@@ -75,19 +75,41 @@
           </div>
         </div>
 
-        <!-- Map -->
-        <div class="map-placeholder">
+        <!-- Map: a picture stored on our server (built from OpenStreetMap), so
+             visitors' browsers contact no map service until they click through. -->
+        <div class="office-map">
           <a
-            mat-stroked-button
-            class="gps-button"
-            href="https://www.google.com/maps/search/?api=1&query=41.9981,21.4254"
+            class="office-map-link"
+            [href]="mapUrl"
             target="_blank"
             rel="noopener noreferrer"
-            [attr.aria-label]="'CONTACT_GPS_COORDINATES' | translate"
           >
-            {{ 'CONTACT_GPS_COORDINATES' | translate }}
+            <img
+              src="assets/images/office-map.jpg"
+              [alt]="'CONTACT_MAP_ALT' | translate"
+              width="800"
+              height="480"
+              loading="lazy"
+            />
+            <svg class="map-pin" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"
+              />
+            </svg>
+            <span class="map-open">
+              {{ 'CONTACT_MAP_OPEN' | translate }}
+              <mat-icon aria-hidden="true">open_in_new</mat-icon>
+            </span>
           </a>
+          <a
+            class="map-attribution"
+            href="https://www.openstreetmap.org/copyright"
+            target="_blank"
+            rel="noopener noreferrer"
+            >© OpenStreetMap</a
+          >
         </div>
+        <p class="map-coordinates">{{ 'CONTACT_GPS_COORDINATES' | translate }}</p>
       </mat-card>
     </aside>
 

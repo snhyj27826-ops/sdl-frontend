@@ -24,6 +24,8 @@ function notBlank(control: AbstractControl<string>): ValidationErrors | null {
   return control.value?.trim() ? null : { required: true };
 }
 
+export const OFFICE_LOCATION = { lat: 41.98519, lon: 21.43383 };
+
 @Component({
   selector: 'contact',
   templateUrl: './contact.component.html',
@@ -44,6 +46,9 @@ function notBlank(control: AbstractControl<string>): ValidationErrors | null {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ContactComponent {
+  /** Opens the office location in Google Maps (see the privacy policy). */
+  readonly mapUrl = `https://www.google.com/maps/search/?api=1&query=${OFFICE_LOCATION.lat},${OFFICE_LOCATION.lon}`;
+
   private readonly fb = inject(FormBuilder);
   private readonly httpService = inject(HttpService);
 

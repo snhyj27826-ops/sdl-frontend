@@ -127,20 +127,95 @@
   }
 }
 
-.map-placeholder {
-  background-color: #4051b5;
-  border-radius: 8px;
-  text-align: center;
+.office-map {
+  position: relative;
   margin-top: 24px;
-  border: 1px solid rgba(12, 64, 118, 0.1);
+  overflow: hidden;
+  border: 1px solid rgba(141, 112, 110, 0.15);
+  border-radius: 10px;
+  background: #f2efe9;
+}
 
-  .gps-button {
+.office-map-link {
+  display: block;
+  position: relative;
+  color: inherit;
+  text-decoration: none;
+
+  img {
+    display: block;
     width: 100%;
-    padding: 24px;
-    white-space: normal;
-    line-height: 1.4;
-    color: var(--color-white);
+    height: auto;
+    aspect-ratio: 5 / 3;
+    object-fit: cover;
+    transition: transform 0.3s ease;
   }
+
+  &:hover img {
+    transform: scale(1.03);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+  }
+}
+
+// The office is at the centre of the picture; the pin's tip sits on it.
+.map-pin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  transform: translate(-50%, -100%);
+  fill: var(--color-primary);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+
+.map-open {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--color-white);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 600;
+
+  mat-icon {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+  }
+}
+
+.map-attribution {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 2px 6px;
+  border-top-left-radius: 6px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--color-text-muted);
+  font-size: 10px;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.map-coordinates {
+  margin-top: 8px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  text-align: center;
 }
 
 /* Form Styles */

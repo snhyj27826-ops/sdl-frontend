@@ -142,6 +142,8 @@
   "CONTACT_WORKING_HOURS_LABEL": "Радно време",
   "CONTACT_WORKING_HOURS": "Понедељак - Петак: 09:00 - 17:00",
   "CONTACT_GPS_COORDINATES": "GPS координате: 41.98519° N, 21.43383° E",
+  "CONTACT_MAP_OPEN": "Отвори у Google Maps",
+  "CONTACT_MAP_ALT": "Мапа околине канцеларије у улици Антон Попов у Скопљу",
   "CONTACT_FORM_TITLE": "Пошаљи нам поруку",
   "CONTACT_FORM_SUBTITLE": "Попуните образац и контактирајте нас директно.",
   "CONTACT_NAME_LABEL": "Име и презиме",

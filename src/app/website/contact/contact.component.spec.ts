@@ -3,7 +3,7 @@ import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { provideTranslateService } from '@ngx-translate/core';
 import { Subject, throwError } from 'rxjs';
 
-import { ContactComponent } from './contact.component';
+import { ContactComponent, OFFICE_LOCATION } from './contact.component';
 import { HttpService } from '@src/app/services/http.service';
 
 describe('ContactComponent', () => {
@@ -40,6 +40,24 @@ describe('ContactComponent', () => {
     );
     fixture.detectChanges();
   };
+
+  it('shows a self-hosted map of the office that links to Google Maps', () => {
+    const el: HTMLElement = fixture.nativeElement;
+    const img = el.querySelector('.office-map img') as HTMLImageElement;
+    expect(img.getAttribute('src')).toBe('assets/images/office-map.jpg');
+
+    const link = el.querySelector('.office-map-link') as HTMLAnchorElement;
+    expect(link.href).toBe(
+      `https://www.google.com/maps/search/?api=1&query=${OFFICE_LOCATION.lat},${OFFICE_LOCATION.lon}`,
+    );
+    expect(link.target).toBe('_blank');
+    expect(link.rel).toContain('noopener');
+
+    // OpenStreetMap's licence requires visible attribution.
+    expect(el.querySelector('.map-attribution')!.textContent).toContain('OpenStreetMap');
+    // Nothing on the page loads from a map service.
+    expect(el.querySelector('iframe')).toBeNull();
+  });
 
   it('rejects whitespace-only fields and marks everything touched', () => {
     component.contactForm.setValue({ ...valid, name: '   ', message: ' ' });
