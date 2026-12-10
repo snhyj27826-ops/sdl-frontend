@@ -50,10 +50,12 @@ describe('VideoEmbedComponent', () => {
     );
   });
 
-  it('shows TikTok videos upright and leaves their address as it is', () => {
+  it('turns TikTok videos upright once they play and leaves their address as it is', () => {
     const { el, play } = render('https://www.tiktok.com/embed/v2/123', 'tiktok');
-    expect(el.classList).toContain('vertical');
+    // Same size as the other cards until it plays.
+    expect(el.classList).not.toContain('vertical');
     expect(el.querySelector('.note')!.textContent).toBe('Се вчитува од TikTok');
     expect(play().getAttribute('src')).toBe('https://www.tiktok.com/embed/v2/123');
+    expect(el.classList).toContain('vertical');
   });
 });

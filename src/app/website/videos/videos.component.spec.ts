@@ -46,7 +46,6 @@ describe('VideoCardComponent', () => {
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('iframe')).toBeNull();
     expect(el.querySelector('h3')?.textContent).toBe('Интервју');
-    expect(el.querySelector('.vertical')).toBeNull();
 
     el.querySelector<HTMLButtonElement>('app-video-embed button')!.click();
     fixture.detectChanges();
@@ -61,8 +60,9 @@ describe('VideoCardComponent', () => {
       video('t', { source: 'tiktok', externalId: '123456789' }),
     );
     fixture.detectChanges();
-    expect(el.querySelector('.vertical')).not.toBeNull();
-    expect(el.querySelector('app-video-embed.vertical')).not.toBeNull();
+    // A new video starts at the play button again, at the usual size.
+    expect(el.querySelector('iframe')).toBeNull();
+    expect(el.querySelector('app-video-embed.vertical')).toBeNull();
   });
 });
 

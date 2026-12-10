@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  linkedSignal,
+} from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -35,7 +42,9 @@ const PLATFORM_NAMES: Record<VideoPlatform, string> = { youtube: 'YouTube', tikt
     }
   `,
   styleUrl: './video-embed.component.scss',
-  host: { '[class.vertical]': "platform() === 'tiktok'" },
+  // Every video waits as a 16:9 card so rows stay even; a TikTok video
+  // only turns upright once it plays.
+  host: { '[class.vertical]': "playing() && platform() === 'tiktok'" },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class VideoEmbedComponent {
@@ -46,7 +55,8 @@ export class VideoEmbedComponent {
   readonly title = input.required<string>();
   readonly platform = input<VideoPlatform>('youtube');
 
-  protected readonly playing = signal(false);
+  // Back to the play button whenever the card is given another video.
+  protected readonly playing = linkedSignal({ source: this.src, computation: () => false });
   protected readonly platformName = computed(() => PLATFORM_NAMES[this.platform()]);
   // The visitor already clicked play, so YouTube may start right away.
   protected readonly playerSrc = computed(() => {

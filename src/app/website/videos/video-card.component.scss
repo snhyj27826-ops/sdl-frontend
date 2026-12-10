@@ -18,9 +18,9 @@
   background: #0b1f36;
 }
 
+// Spacing as margin: padding would show part of a fourth line below the "…".
 h3 {
-  margin: 0;
-  padding: 12px 16px 16px;
+  margin: 12px 16px 16px;
   font-size: 15px;
   font-weight: 600;
   line-height: 1.4;

@@ -9,7 +9,7 @@ import { embedUrl, PublicVideo } from './videos.models';
   standalone: true,
   imports: [VideoEmbedComponent],
   template: `
-    <article class="video-card" [class.vertical]="video().source === 'tiktok'">
+    <article class="video-card">
       <div class="player">
         <app-video-embed [src]="src()" [title]="video().title" [platform]="video().source" />
       </div>
