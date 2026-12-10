@@ -97,7 +97,7 @@ describe('NewsComponent', () => {
     component.setCategory('press');
     expect(component.activeCategory).toBe('press');
     expect(component.currentPage).toBe(1);
-    expect(newsServiceSpy.getArticles).toHaveBeenCalledWith(1, 6, 'press');
+    expect(newsServiceSpy.getArticles).toHaveBeenCalledWith(1, 10, 'press');
   });
 
   it('should navigate to next page and update page state', () => {

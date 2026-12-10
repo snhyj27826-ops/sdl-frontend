@@ -51,7 +51,7 @@ export class HomeComponent implements OnInit {
       ),
     { initialValue: [] },
   );
-  readonly featuredNewsLimit = 4;
+  readonly featuredNewsLimit = 5;
   readonly featuredNews = signal<NewsArticle[]>([]);
 
   ngOnInit(): void {

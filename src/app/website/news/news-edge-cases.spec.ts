@@ -60,7 +60,7 @@ describe('NewsComponent edge cases', () => {
   it('derives pages from the total when pageCount is missing', () => {
     const component = create({
       data: [],
-      meta: { pagination: { page: 1, pageSize: 6, total: 13 } },
+      meta: { pagination: { page: 1, pageSize: 10, total: 23 } },
     });
     expect(component.totalPages).toBe(3);
     expect(component.getPagesArray()).toEqual([1, 2, 3]);
@@ -82,7 +82,7 @@ describe('NewsComponent edge cases', () => {
     expect(window.scrollTo).not.toHaveBeenCalled();
 
     component.goToPage(3);
-    expect(news.getArticles).toHaveBeenCalledWith(3, 6, 'all');
+    expect(news.getArticles).toHaveBeenCalledWith(3, 10, 'all');
     expect(window.scrollTo).toHaveBeenCalled();
   });
 

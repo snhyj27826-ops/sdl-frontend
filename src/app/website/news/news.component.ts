@@ -36,7 +36,7 @@ export class NewsComponent implements OnInit {
 
   activeCategory: NewsCategoryType = 'all';
   currentPage = 1;
-  readonly pageSize = 6;
+  readonly pageSize = 10;
   totalPages = 1;
   totalArticles = 0;
 

@@ -81,7 +81,7 @@ describe('HomeComponent', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 
     expect(newsServiceSpy.getArticles).toHaveBeenCalledWith(1, component.featuredNewsLimit, 'all');
-    expect(component.featuredNewsLimit).toBe(4);
+    expect(component.featuredNewsLimit).toBe(5);
     expect(compiled.textContent).toContain('Latest news');
     expect(compiled.querySelector('.more-news-button')?.getAttribute('href')).toBe('/news');
   });
