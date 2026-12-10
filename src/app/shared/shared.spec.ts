@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormGroupDirective, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { provideRouter } from '@angular/router';
 import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 
 import { GenericDialogComponent, GenericDialogData } from './components/dialog/dialog.component';
@@ -114,11 +115,19 @@ describe('FieldErrorComponent', () => {
 });
 
 describe('FooterComponent', () => {
-  it('renders', () => {
-    TestBed.configureTestingModule({ imports: [FooterComponent], providers: translateProviders });
+  it('renders links to volunteering, local organisations and contact', () => {
+    TestBed.configureTestingModule({
+      imports: [FooterComponent],
+      providers: [...translateProviders, provideRouter([])],
+    });
     const fixture = TestBed.createComponent(FooterComponent);
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('footer, div')).not.toBeNull();
+    const links = [...fixture.nativeElement.querySelectorAll('a[href]')].map(
+      (a: HTMLAnchorElement) => a.getAttribute('href'),
+    );
+    expect(links).toEqual(
+      jasmine.arrayContaining(['/volunteer', '/organization/branches', '/contact']),
+    );
   });
 });
 

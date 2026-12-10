@@ -146,6 +146,20 @@ const applicationRoutes: Routes = [
         component: ContactComponent,
         title: 'PAGE_TITLE_CONTACT',
       },
+      {
+        path: 'volunteer',
+        loadComponent: () =>
+          import('@src/app/website/volunteer/volunteer.component').then(
+            (m) => m.VolunteerComponent,
+          ),
+        title: 'PAGE_TITLE_VOLUNTEER',
+      },
+      {
+        path: 'organization/branches',
+        loadComponent: () =>
+          import('@src/app/website/branches/branches.component').then((m) => m.BranchesComponent),
+        title: 'PAGE_TITLE_BRANCHES',
+      },
     ],
   },
   {
