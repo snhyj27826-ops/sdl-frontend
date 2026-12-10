@@ -17,7 +17,7 @@ import {
 } from '../../../shared/components/image-gallery/image-gallery.component';
 import { VideoEmbedComponent } from '../../../shared/components/video-embed/video-embed.component';
 import { NewsService } from '../news.service';
-import { NewsArticle, StrapiMedia } from '../news.models';
+import { NewsArticle } from '../news.models';
 
 export interface ExternalResourceLink {
   url: string;
@@ -158,38 +158,14 @@ export class NewsDetailComponent implements OnInit {
   }
 
   private buildGalleryImages(article: NewsArticle): GalleryImage[] {
-    const rawGallery = article.imageGallery;
-    const mediaItems = Array.isArray(rawGallery) ? rawGallery : (rawGallery?.data ?? []);
-
-    return mediaItems
-      .map((media: StrapiMedia): GalleryImage | null => {
-        const formats = media.formats ?? media.attributes?.formats;
-        const large = formats?.large;
-        const width = large?.width ?? media.width ?? media.attributes?.width;
-        const height = large?.height ?? media.height ?? media.attributes?.height;
-        const src = this.newsService.getMediaUrl(large?.url ? large : media);
-        const thumbnail = formats?.small ?? formats?.thumbnail ?? formats?.medium;
-
-        if (
-          !src ||
-          typeof width !== 'number' ||
-          width <= 0 ||
-          typeof height !== 'number' ||
-          height <= 0
-        ) {
-          console.error('Skipping news gallery image without a URL or natural dimensions.', media);
-          return null;
-        }
-
-        return {
-          src,
-          thumb: this.newsService.getMediaUrl(thumbnail ?? media),
-          alt: media.alternativeText || media.attributes?.alternativeText || article.title,
-          caption: media.caption || media.attributes?.caption,
-          lgSize: `${width}-${height}`,
-        };
-      })
-      .filter((image): image is GalleryImage => image !== null);
+    return (article.gallery ?? [])
+      .filter((image) => image?.url && image.width > 0 && image.height > 0)
+      .map((image) => ({
+        src: this.newsService.getMediaUrl(image),
+        thumb: this.newsService.getMediaUrl(image, true),
+        alt: article.title,
+        lgSize: `${image.width}-${image.height}`,
+      }));
   }
 
   private extractYoutubeId(url: string): string | null {

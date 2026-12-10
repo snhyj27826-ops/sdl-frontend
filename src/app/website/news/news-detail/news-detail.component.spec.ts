@@ -15,7 +15,7 @@ describe('NewsDetailComponent', () => {
   let router: Router;
 
   const mockArticle: NewsArticle = {
-    id: 1,
+    id: '1',
     title: 'Detailed Article Title',
     slug: 'detailed-article',
     excerpt: 'Detailed summary',
@@ -23,30 +23,13 @@ describe('NewsDetailComponent', () => {
     category: 'announcements',
     publishedAt: '2025-05-10T14:30:00.000Z',
     author: 'Chief Editor',
-    imageGallery: [
+    coverImage: null,
+    gallery: [
       {
-        url: '/uploads/gallery.jpg',
-        width: 1600,
-        height: 1067,
-        formats: {
-          thumbnail: {
-            url: '/uploads/gallery-thumbnail.jpg',
-            width: 245,
-            height: 163,
-          },
-          medium: {
-            url: '/uploads/gallery-medium.jpg',
-            width: 750,
-            height: 500,
-          },
-          large: {
-            url: '/uploads/gallery-large.jpg',
-            width: 1000,
-            height: 667,
-          },
-        },
-        alternativeText: 'Gallery photo',
-        caption: 'Article gallery caption',
+        url: '/uploads/news/gallery.jpg',
+        thumb: '/uploads/news/gallery-small.jpg',
+        width: 1920,
+        height: 1280,
       },
     ],
     externalLinks: ['https://www.youtube.com/watch?v=dQw4w9WgXcQ', 'https://example.com/doc'],
@@ -92,17 +75,12 @@ describe('NewsDetailComponent', () => {
       {
         src: 'assets/images/news-placeholder.svg',
         thumb: 'assets/images/news-placeholder.svg',
-        alt: 'Gallery photo',
-        caption: 'Article gallery caption',
-        lgSize: '1000-667',
+        alt: 'Detailed Article Title',
+        lgSize: '1920-1280',
       },
     ]);
-    expect(newsServiceSpy.getMediaUrl).toHaveBeenCalledWith(
-      jasmine.objectContaining({ url: '/uploads/gallery-large.jpg' }),
-    );
-    expect(newsServiceSpy.getMediaUrl).toHaveBeenCalledWith(
-      jasmine.objectContaining({ url: '/uploads/gallery-thumbnail.jpg' }),
-    );
+    expect(newsServiceSpy.getMediaUrl).toHaveBeenCalledWith(mockArticle.gallery![0]);
+    expect(newsServiceSpy.getMediaUrl).toHaveBeenCalledWith(mockArticle.gallery![0], true);
     expect(component.loading).toBe(false);
     expect(component.notFound).toBe(false);
   });

@@ -63,7 +63,9 @@ export class HomeComponent implements OnInit {
   }
 
   getNewsCoverImage(article: NewsArticle): string {
-    return this.newsService.getMediaUrl(article.coverImage) || 'assets/images/news-placeholder.svg';
+    return (
+      this.newsService.getMediaUrl(article.coverImage, true) || 'assets/images/news-placeholder.svg'
+    );
   }
 
   private loadFeaturedNews(): void {

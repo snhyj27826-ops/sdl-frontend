@@ -4,7 +4,7 @@ import { provideTranslateService } from '@ngx-translate/core';
 import { of, throwError } from 'rxjs';
 import { NewsComponent } from './news.component';
 import { NewsService } from './news.service';
-import { NewsArticle, StrapiListResponse } from './news.models';
+import { NewsArticle, NewsPage } from './news.models';
 
 describe('NewsComponent', () => {
   let component: NewsComponent;
@@ -14,7 +14,7 @@ describe('NewsComponent', () => {
 
   const mockArticles: NewsArticle[] = [
     {
-      id: 1,
+      id: '1',
       title: 'First Article',
       slug: 'first-article',
       excerpt: 'First excerpt',
@@ -22,9 +22,10 @@ describe('NewsComponent', () => {
       category: 'announcements',
       publishedAt: '2025-05-10T14:30:00.000Z',
       author: 'Author 1',
+      coverImage: null,
     },
     {
-      id: 2,
+      id: '2',
       title: 'Second Article',
       slug: 'second-article',
       excerpt: 'Second excerpt',
@@ -32,10 +33,11 @@ describe('NewsComponent', () => {
       category: 'press',
       publishedAt: '2025-05-12T14:30:00.000Z',
       author: 'Author 2',
+      coverImage: null,
     },
   ];
 
-  const mockResponse: StrapiListResponse<NewsArticle> = {
+  const mockResponse: NewsPage = {
     data: mockArticles,
     meta: {
       pagination: {
