@@ -166,6 +166,12 @@ const applicationRoutes: Routes = [
           import('@src/app/website/privacy/privacy.component').then((m) => m.PrivacyComponent),
         title: 'PAGE_TITLE_PRIVACY',
       },
+      {
+        path: 'terms',
+        loadComponent: () =>
+          import('@src/app/website/terms/terms.component').then((m) => m.TermsComponent),
+        title: 'PAGE_TITLE_TERMS',
+      },
     ],
   },
   {
