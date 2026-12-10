@@ -79,6 +79,19 @@ describe('NewsComponent', () => {
     expect(component.error).toBeNull();
   });
 
+  it('shortens long summaries on the cards to 100 characters', () => {
+    const long = 'Збор '.repeat(60).trim();
+    newsServiceSpy.getArticles.and.returnValue(
+      of({ ...mockResponse, data: [{ ...mockArticles[0], excerpt: long }] }),
+    );
+    fixture.detectChanges();
+    const shown = (fixture.nativeElement as HTMLElement)
+      .querySelector('.card-excerpt')!
+      .textContent!.trim();
+    expect(shown.length).toBeLessThanOrEqual(100);
+    expect(shown.endsWith('…')).toBeTrue();
+  });
+
   it('should handle category change and reload articles', () => {
     fixture.detectChanges();
     component.setCategory('press');
