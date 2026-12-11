@@ -32,9 +32,18 @@ export const VOLUNTEER_INTERESTS = [
 ] as const;
 export type VolunteerInterest = (typeof VOLUNTEER_INTERESTS)[number];
 
+// One of the 80 municipalities, from the backend's fixed list.
+export interface Municipality {
+  code: string;
+  mk: string;
+  sr: string;
+  en: string;
+}
+
 export interface VolunteerRequest {
   fullName: string;
   municipality: string;
+  municipalityCode: string;
   phone: string;
   email: string;
   interests: VolunteerInterest[];
@@ -157,6 +166,10 @@ export class HttpService {
 
   public sendContactMessage(body: ContactMessageRequest): Observable<unknown> {
     return this.http.post(`${env.backendUrl}/${env.backendPrefix}/contact`, body);
+  }
+
+  public getMunicipalities(): Observable<Municipality[]> {
+    return this.http.get<Municipality[]>(`${env.backendUrl}/${env.backendPrefix}/municipalities`);
   }
 
   public signUpVolunteer(body: VolunteerRequest): Observable<unknown> {

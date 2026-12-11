@@ -14,6 +14,8 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MunicipalityOptions } from '@src/app/shared/municipalities/municipality-options';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import {
   HttpService,
@@ -47,6 +49,7 @@ function phone(control: AbstractControl<string>): ValidationErrors | null {
     MatFormFieldModule,
     MatIconModule,
     MatInputModule,
+    MatSelectModule,
   ],
   templateUrl: './volunteer.component.html',
   styleUrls: ['../contact/contact.component.scss', './volunteer.component.scss'],
@@ -60,6 +63,7 @@ export class VolunteerComponent {
   @ViewChild(FormGroupDirective) private formDirective!: FormGroupDirective;
 
   protected readonly interestOptions = VOLUNTEER_INTERESTS;
+  protected readonly municipalities = inject(MunicipalityOptions);
   protected readonly isSubmitting = signal(false);
   protected readonly hasSubmitted = signal(false);
   protected readonly hasSubmitError = signal(false);
@@ -67,7 +71,7 @@ export class VolunteerComponent {
 
   protected readonly form = this.fb.nonNullable.group({
     fullName: ['', [notBlank, Validators.maxLength(100)]],
-    municipality: ['', [notBlank, Validators.maxLength(100)]],
+    municipalityCode: ['', [Validators.required]],
     phone: ['', [notBlank, phone]],
     email: ['', [notBlank, Validators.email, Validators.maxLength(254)]],
     message: ['', [Validators.maxLength(2000)]],
@@ -96,6 +100,7 @@ export class VolunteerComponent {
     this.http
       .signUpVolunteer({
         ...value,
+        municipality: this.municipalities.label(value.municipalityCode),
         phone: value.phone.trim(),
         interests: this.interests(),
         locale: ['mk', 'sr', 'en'].includes(lang) ? lang : 'mk',

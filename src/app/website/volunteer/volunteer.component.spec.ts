@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { provideRouter } from '@angular/router';
 import { provideTranslateService, TranslateService } from '@ngx-translate/core';
-import { Subject, throwError } from 'rxjs';
+import { of, Subject, throwError } from 'rxjs';
 
 import { HttpService } from '@src/app/services/http.service';
 import { VolunteerComponent } from './volunteer.component';
@@ -14,7 +14,7 @@ describe('VolunteerComponent', () => {
 
   const valid = {
     fullName: 'Марко Јовановић',
-    municipality: 'Куманово',
+    municipalityCode: 'kumanovo',
     phone: '+389 70 123 456',
     email: 'marko@example.com',
     message: '',
@@ -22,7 +22,13 @@ describe('VolunteerComponent', () => {
   };
 
   beforeEach(() => {
-    http = jasmine.createSpyObj('HttpService', ['signUpVolunteer']);
+    http = jasmine.createSpyObj('HttpService', ['signUpVolunteer', 'getMunicipalities']);
+    http.getMunicipalities.and.returnValue(
+      of([
+        { code: 'centar', mk: 'Центар', sr: 'Центар', en: 'Centar' },
+        { code: 'kumanovo', mk: 'Куманово', sr: 'Куманово', en: 'Kumanovo' },
+      ]),
+    );
     TestBed.configureTestingModule({
       imports: [VolunteerComponent],
       providers: [
@@ -50,6 +56,8 @@ describe('VolunteerComponent', () => {
     submit();
     expect(http.signUpVolunteer).not.toHaveBeenCalled();
     expect(component.form.controls.fullName.hasError('required')).toBeTrue();
+    component.form.patchValue({ municipalityCode: '' });
+    expect(component.form.controls.municipalityCode.hasError('required')).toBeTrue();
     expect(component.form.controls.phone.hasError('pattern')).toBeTrue();
     expect(component.form.controls.consent.hasError('required')).toBeTrue();
     expect(fixture.nativeElement.querySelector('.form-feedback.error')).not.toBeNull();
@@ -66,6 +74,7 @@ describe('VolunteerComponent', () => {
 
     expect(http.signUpVolunteer).toHaveBeenCalledWith({
       ...valid,
+      municipality: 'Куманово',
       phone: '070 123 456',
       interests: ['it'],
       locale: 'sr',

@@ -100,7 +100,11 @@
               <label class="label-md" for="municipality">{{ 'APPLICATION_FORM_MUNICIPALITY' | translate }} *</label>
               <mat-form-field appearance="outline">
                 <mat-icon matPrefix>location_city</mat-icon>
-                <input matInput id="municipality" formControlName="municipality" [placeholder]="'APPLICATION_FORM_MUNICIPALITY_PLACEHOLDER' | translate" />
+                <mat-select id="municipality" formControlName="municipalityCode" [placeholder]="'APPLICATION_FORM_MUNICIPALITY_PLACEHOLDER' | translate">
+                  @for (option of municipalities.options(); track option.code) {
+                    <mat-option [value]="option.code">{{ option.label }}</mat-option>
+                  }
+                </mat-select>
               </mat-form-field>
             </div>
           </div>

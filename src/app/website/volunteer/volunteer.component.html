@@ -73,13 +73,15 @@
               >
               <mat-form-field appearance="outline">
                 <mat-icon matPrefix>location_city</mat-icon>
-                <input
-                  matInput
+                <mat-select
                   id="municipality"
-                  formControlName="municipality"
-                  maxlength="100"
-                  autocomplete="address-level2"
-                />
+                  formControlName="municipalityCode"
+                  [placeholder]="'APPLICATION_FORM_MUNICIPALITY_PLACEHOLDER' | translate"
+                >
+                  @for (option of municipalities.options(); track option.code) {
+                    <mat-option [value]="option.code">{{ option.label }}</mat-option>
+                  }
+                </mat-select>
                 <mat-error>{{ 'VOLUNTEER_REQUIRED' | translate }}</mat-error>
               </mat-form-field>
             </div>

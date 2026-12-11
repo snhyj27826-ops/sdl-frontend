@@ -23,7 +23,7 @@ describe('ApplicationFormComponent submission', () => {
       embg: '0101990450001',
       idCardNumber: 'A1234567',
       address: 'Илинденска 1',
-      municipality: 'Центар',
+      municipalityCode: 'centar',
       phoneNumber: '070123456',
       email: 'jovan@example.com',
       education: 'Факултет',
@@ -34,7 +34,13 @@ describe('ApplicationFormComponent submission', () => {
     });
 
   beforeEach(() => {
-    http = jasmine.createSpyObj('HttpService', ['createApplication']);
+    http = jasmine.createSpyObj('HttpService', ['createApplication', 'getMunicipalities']);
+    http.getMunicipalities.and.returnValue(
+      of([
+        { code: 'centar', mk: 'Центар', sr: 'Центар', en: 'Centar' },
+        { code: 'kumanovo', mk: 'Куманово', sr: 'Куманово', en: 'Kumanovo' },
+      ]),
+    );
     afterClosed = new Subject();
     dialog = jasmine.createSpyObj('MatDialog', ['open']);
     dialog.open.and.returnValue({ afterClosed: () => afterClosed } as never);
@@ -52,6 +58,14 @@ describe('ApplicationFormComponent submission', () => {
     const fixture = TestBed.createComponent(ApplicationFormComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+  });
+
+  it('needs a municipality from the list', () => {
+    fillValid();
+    component.applicationForm.patchValue({ municipalityCode: '' });
+    expect(component.applicationForm.controls['municipalityCode'].hasError('required')).toBeTrue();
+    component.onSubmit();
+    expect(http.createApplication).not.toHaveBeenCalled();
   });
 
   it('reads the page type from the URL', () => {
@@ -83,7 +97,12 @@ describe('ApplicationFormComponent submission', () => {
     component.onSubmit();
     expect(http.createApplication).toHaveBeenCalledTimes(1);
     expect(http.createApplication.calls.mostRecent().args[0]).toEqual(
-      jasmine.objectContaining({ firstName: 'Јован', firstNameCyrillic: 'Јован' }),
+      jasmine.objectContaining({
+        firstName: 'Јован',
+        firstNameCyrillic: 'Јован',
+        municipalityCode: 'centar',
+        municipality: 'Центар',
+      }),
     );
     expect(component.isSubmitted()).toBeTrue();
 
