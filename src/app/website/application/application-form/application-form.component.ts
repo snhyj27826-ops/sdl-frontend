@@ -21,6 +21,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatIconButton } from '@angular/material/button';
 import { MatSuffix } from '@angular/material/form-field';
 import { MatTooltip } from '@angular/material/tooltip';
+import { MatOption, MatSelect } from '@angular/material/select';
+import { MunicipalityOptions } from '@src/app/shared/municipalities/municipality-options';
 import {
   containsLatin,
   suggestAlternatives,
@@ -33,7 +35,6 @@ type CyrillicSourceField =
   | 'fathersName'
   | 'lastName'
   | 'address'
-  | 'municipality'
   | 'education'
   | 'profession'
   | 'employer'
@@ -65,6 +66,7 @@ const cyrillicField = (
 
 // Every free-text field gets an editable Cyrillic counterpart, which is what
 // the generated documents use; the typed values are submitted unchanged.
+// The municipality is chosen from a list, and the server prints its name.
 // Email, phone, EMBG and the ID card number are not converted.
 // Mirrors CYRILLIC_FIELDS in sdl-backend (application-form/cyrillic-fields.ts).
 export const CYRILLIC_FIELDS: readonly CyrillicField[] = [
@@ -72,7 +74,6 @@ export const CYRILLIC_FIELDS: readonly CyrillicField[] = [
   cyrillicField('fathersName', 'firstName', 'APPLICATION_FORM_FATHERS_NAME'),
   cyrillicField('lastName', 'lastName', 'APPLICATION_FORM_LAST_NAME', true),
   cyrillicField('address', 'text', 'APPLICATION_FORM_ADDRESS', true),
-  cyrillicField('municipality', 'text', 'APPLICATION_FORM_MUNICIPALITY', true),
   cyrillicField('education', 'text', 'APPLICATION_FORM_EDUCATION', true),
   cyrillicField('profession', 'text', 'APPLICATION_FORM_PROFESSION', true),
   cyrillicField('employer', 'text', 'APPLICATION_FORM_EMPLOYER_NAME'),
@@ -101,6 +102,8 @@ export const CYRILLIC_FIELDS: readonly CyrillicField[] = [
     SignatureFieldComponent,
     TranslatePipe,
     MatError,
+    MatSelect,
+    MatOption,
     FieldErrorComponent,
   ],
 })
@@ -113,6 +116,7 @@ export class ApplicationFormComponent implements OnInit {
   public readonly hasSubmitError = signal(false);
 
   public readonly cyrillicFields = CYRILLIC_FIELDS;
+  protected readonly municipalities = inject(MunicipalityOptions);
   public readonly showCyrillicPreview = signal(false);
   public readonly cyrillicState = signal<Partial<Record<CyrillicTargetField, CyrillicFieldState>>>(
     {},
@@ -133,7 +137,7 @@ export class ApplicationFormComponent implements OnInit {
       embg: ['', Validators.pattern('^[0-9]{13}$')],
       idCardNumber: ['', Validators.pattern('^[A-Za-z]\\d{7}$')],
       address: ['', Validators.required],
-      municipality: ['', Validators.required],
+      municipalityCode: ['', Validators.required],
       phoneNumber: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
       education: ['', Validators.required],
@@ -275,8 +279,13 @@ export class ApplicationFormComponent implements OnInit {
     this.isSubmitted.set(true);
     this.hasSubmitError.set(false);
 
+    const value = this.applicationForm.getRawValue();
     this.http
-      .createApplication(this.applicationForm.getRawValue())
+      .createApplication({
+        ...value,
+        // The name the applicant saw; the PDF gets the official Macedonian one.
+        municipality: this.municipalities.label(value.municipalityCode),
+      })
       .pipe(finalize(() => this.isSubmitted.set(false)))
       .subscribe({
         next: () => this.hasSubmitted.set(true),

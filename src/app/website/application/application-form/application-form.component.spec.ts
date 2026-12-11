@@ -18,7 +18,7 @@ describe('ApplicationFormComponent Cyrillic names', () => {
         provideTranslateService(),
         provideNoopAnimations(),
         { provide: ActivatedRoute, useValue: { url: of([]) } },
-        { provide: HttpService, useValue: {} },
+        { provide: HttpService, useValue: { getMunicipalities: () => of([]) } },
       ],
     });
     const fixture = TestBed.createComponent(ApplicationFormComponent);
@@ -69,14 +69,14 @@ describe('ApplicationFormComponent Cyrillic names', () => {
   it('converts the other free-text fields but not email or phone', () => {
     form().patchValue({
       address: 'Goce Delcev 12',
-      municipality: 'Cair',
       profession: 'Vozac',
       email: 'bojan@example.com',
       phoneNumber: '070123456',
     });
 
     expect(form().value.addressCyrillic).toBe('Гоце Делчев 12');
-    expect(form().value.municipalityCyrillic).toBe('Чаир');
+    // The municipality is chosen from a list, not converted.
+    expect('municipalityCyrillic' in form().value).toBe(false);
     expect(form().value.professionCyrillic).toBe('Возач');
     expect(form().value.email).toBe('bojan@example.com');
     expect('emailCyrillic' in form().value).toBe(false);
