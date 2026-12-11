@@ -289,7 +289,7 @@
   "APPLICATION_FORM_INFO_SECURITY_DESC": "Вашите податоци се заштитени во согласност со највисоките стандарди на приватност.",
   "APPLICATION_FORM_INFO_PROCESSING_TITLE": "Брза обработка",
   "APPLICATION_FORM_INFO_PROCESSING_DESC": "Нашиот тим ќе ја обработи вашата апликација во рок од 48 работни часа.",
-  "APPLICATION_FORM_INFO_HELP_TITLE": "Треба ви помош?",
+  "APPLICATION_FORM_INFO_HELP_TITLE": "Ви треба помош?",
   "APPLICATION_FORM_INFO_HELP_DESC": "Контактирајте ја нашата служба за поддршка на членство преку е-пошта или телефон.",
   "ERRORS": {
     "REQUIRED": "Ова поле е задолжително.",
